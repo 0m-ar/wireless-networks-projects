@@ -82,8 +82,10 @@ public class SampleScenarioFactory implements ScenarioFactory {
 			// SIONNA_NAJAH_FR1 / SIONNA_NAJAH_FR2: An-Najah New Campus scene
 			String site = simScenario.contains("NAJAH") ? "najah_" : "";
 			int ite = Integer.getInteger("ecs.iteration", 1);
+			// -Dsionna.tableSuffix=_nopathfix selects the 3GPP-repaired tables (repair_nopath.py)
+			String suffix = System.getProperty("sionna.tableSuffix", "");
 			return new SionnaNetworkModel(numOfMobileDevice, simScenario,
-					dir + "/rate_table_" + site + band + ".csv", ite);
+					dir + "/rate_table_" + site + band + suffix + ".csv", ite);
 		}
 		return new SampleNetworkModel(numOfMobileDevice, simScenario);
 	}

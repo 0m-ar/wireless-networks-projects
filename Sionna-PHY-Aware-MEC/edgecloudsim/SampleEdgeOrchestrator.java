@@ -171,6 +171,15 @@ public class SampleEdgeOrchestrator extends EdgeOrchestrator {
         return (d <= 0) ? 0.0 : 1.0 / d;
     }
 
+    /**
+     * Rule ablation (added in the review): -Dphy.rules=123 (default) enables all three rules,
+     * e.g. -Dphy.rules=1 keeps only the radio-outage guard.
+     */
+    private static final String PHY_RULES = System.getProperty("phy.rules", "123");
+    private static final boolean RULE_OUTAGE = PHY_RULES.contains("1");
+    private static final boolean RULE_ZERO_INVALID = PHY_RULES.contains("2");
+    private static final boolean RULE_WAN_ADMISSION = PHY_RULES.contains("3");
+
     private int phyAwareDecision(Task task, double edgeUtilization) {
         int dev = task.getMobileDeviceId();
         boolean radioOk = true;
@@ -180,18 +189,19 @@ public class SampleEdgeOrchestrator extends EdgeOrchestrator {
         }
         boolean cloudHasCapacity = hasAvailableVm(task, SimSettings.CLOUD_DATACENTER_ID);
         boolean edgeHasCapacity = hasAvailableVm(task, SimSettings.GENERIC_EDGE_DEVICE_ID);
-        if (!radioOk) {
+        if (RULE_OUTAGE && !radioOk) {
             return SimSettings.CLOUD_DATACENTER_ID;
         }
         double eUp = SimManager.getInstance().getNetworkModel().getUploadDelay(dev, SimSettings.GENERIC_EDGE_DEVICE_ID, task);
         double eDn = SimManager.getInstance().getNetworkModel().getDownloadDelay(SimSettings.GENERIC_EDGE_DEVICE_ID, dev, task);
         double cUp = SimManager.getInstance().getNetworkModel().getUploadDelay(dev, SimSettings.CLOUD_DATACENTER_ID, task);
         double cDn = SimManager.getInstance().getNetworkModel().getDownloadDelay(SimSettings.CLOUD_DATACENTER_ID, dev, task);
-        boolean edgeValid = eUp > 0 && eDn > 0 && Double.isFinite(eUp + eDn);
-        boolean cloudValid = cUp > 0 && cDn > 0 && Double.isFinite(cUp + cDn);
+        boolean edgeValid = (RULE_ZERO_INVALID ? (eUp > 0 && eDn > 0) : (eUp >= 0 && eDn >= 0)) && Double.isFinite(eUp + eDn);
+        boolean cloudValid = (RULE_ZERO_INVALID ? (cUp > 0 && cDn > 0) : (cUp >= 0 && cDn >= 0)) && Double.isFinite(cUp + cDn);
         // WAN admission control: devices with a usable radio link only use the WAN when it
         // still has headroom, so that the WAN is kept free for devices in radio outage.
-        cloudValid = cloudValid && (wanHeadroomMbps(dev) > WAN_ADMISSION_MBPS);
+        if (RULE_WAN_ADMISSION)
+            cloudValid = cloudValid && (wanHeadroomMbps(dev) > WAN_ADMISSION_MBPS);
 
         if (edgeHasCapacity && edgeValid && !(cloudHasCapacity && cloudValid))
             return SimSettings.GENERIC_EDGE_DEVICE_ID;

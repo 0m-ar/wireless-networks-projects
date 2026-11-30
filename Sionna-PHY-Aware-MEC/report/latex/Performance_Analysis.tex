@@ -167,5 +167,31 @@ Fig.~\ref{fig:causesfr2} repeats the experiment with the 28~GHz rate table (two 
 \label{fig:causesfr2}
 \end{figure}
 
+\subsection{Robustness Checks}
+\label{sec:robust}
+Two modelling choices shape the gain of \myPHYA{}, so we tested both at 3.5~GHz in the city centre (Table~\ref{tab:robust}; two iterations for \myNET{} and \myPHYA{}, one for \myHYB{}).
+
+\emph{Ray-tracing holes.} In the 3.5~GHz table, 453 of the 549 outage samples (82.5\%) have no ray-traced path to their \myAP{} at all, at a median distance of only 100~m. We replaced their path gain by the 3GPP TR~38.901 UMi NLOS path loss, kept the interference of the nearest valid sample and reused the table's own \mySionna{} \mySYS{} mapping. Outage drops from 9.8\% to 2.0\%. \myPHYA{} still has the lowest failure rate at 1200 devices (1.07\%, i.e., $-37$\% against \myNET{} and $-75$\% against \myHYB{}) and ties with \myNET{} at 2000 devices.
+
+\emph{Separate cloud backhaul.} By default the \myWAN{} delay does not depend on the small-cell link, so a device in radio outage can still reach the cloud. When the cloud path also needs the small-cell link, the outage users are lost under every policy and the three policies converge (11.4--11.8\% at 1200 and 13.4--14.2\% at 2000 devices). Most of the large gain of \myPHYA{} therefore comes from steering outage users to a second path; the outage guard is most valuable with multi-connectivity (macro cell, second \myAP{} or another radio access technology).
+
+\begin{table*}[t]
+\centering
+\caption{Robustness checks, city centre, 3.5~GHz: failed tasks [\%].}
+\label{tab:robust}
+\begin{tabular}{llccc}
+\hline
+Check & Devices & \myHYB{} & \myNET{} & \myPHYA{} \\
+\hline
+Baseline (Table~\ref{tab:ecs}) & 1200 & 11.32 & 6.04 & \textbf{1.18} \\
+ & 2000 & 10.87 & 8.92 & \textbf{6.24} \\
+3GPP fill of no-path cells & 1200 & 4.31 & 1.71 & \textbf{1.07} \\
+ & 2000 & 4.19 & \textbf{3.77} & 4.23 \\
+Cloud via small-cell link & 1200 & 11.60 & \textbf{11.40} & 11.83 \\
+ & 2000 & 14.19 & \textbf{13.43} & 13.96 \\
+\hline
+\end{tabular}
+\end{table*}
+
 \subsection{Limitations}
-The radio maps are static: they capture large-scale fading and blockage but not fast fading, \myHARQ{} dynamics or scheduling-dependent interference. The scene is an OSM city centre without measured material properties, the \myWAN{} model of \myECS{} is unchanged, and the \mySionna{} tables start at \myMCS{}~3, so very-low-\mySINR{} users are counted as outage. None of these choices favours a particular policy, because all five policies use the same network model.
+The radio maps are static: they capture large-scale fading and blockage but not fast fading, \myHARQ{} dynamics or scheduling-dependent interference. The scene is an OSM city centre without measured material properties, devices stay on the \myAP{} of their \myECS{} location (no best-server association or handover), and the \mySionna{} tables start at \myMCS{}~3, so very-low-\mySINR{} users are counted as outage. With three iterations the 95\% confidence intervals are about $\pm$0.6--1.2 points, so smaller differences are not significant. As Section~\ref{sec:robust} shows, the unchanged \myWAN{} model favours policies that move outage users to the cloud.

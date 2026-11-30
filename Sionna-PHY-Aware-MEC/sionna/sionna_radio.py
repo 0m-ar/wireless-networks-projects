@@ -77,6 +77,10 @@ UL_IOT_DB = 3.0                   # uplink interference-over-thermal margin
 BLER_TARGET = 0.1
 CB_SIZE = 4000                    # code block size used for BLER lookup [bits]
 SINR_MIN_DB = -5.0                # below this the PHY abstraction has no valid MCS
+# Calibration of the SYS abstraction against the Sionna PHY PUSCH link-level curves
+# (sionna_phy_bler.py): the abstraction is 1-2 dB optimistic at low MCS, so a positive
+# offset makes link adaptation conservative, e.g. SINR_OFFSET_DB=1.5 python sionna_radio.py
+SINR_OFFSET_DB = float(os.environ.get("SINR_OFFSET_DB", "0"))
 
 
 def outdoor_mask():
@@ -198,7 +202,7 @@ ILLA = sy.InnerLoopLinkAdaptation(PHY_ABS, bler_target=BLER_TARGET)
 
 def link_adaptation(sinr_db, category):
     """category 0 = PUSCH (uplink), 1 = PDSCH (downlink)."""
-    s = torch.tensor(np.clip(sinr_db, -30, 60), dtype=torch.float32)[None]
+    s = torch.tensor(np.clip(sinr_db - SINR_OFFSET_DB, -30, 60), dtype=torch.float32)[None]
     s_lin = 10**(s/10)
     re = torch.full_like(s, 3000.)
     mcs = ILLA(sinr_eff=s_lin, num_allocated_re=re, mcs_table_index=1, mcs_category=category)

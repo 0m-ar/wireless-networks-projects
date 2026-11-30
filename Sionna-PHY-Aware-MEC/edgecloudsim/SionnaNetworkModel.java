@@ -15,7 +15,12 @@
  *
  * r_emp(n) is EdgeCloudSim's measured per-client throughput, so the contention model of
  * the original simulator is preserved and only the per-user radio quality is added.
- * WAN (cloud) and MAN delays are unchanged.
+ * WAN (cloud) and MAN delays are unchanged by default, i.e. the cloud is assumed to be
+ * reachable over a separate macro / fibre backhaul even when the small-cell link is in outage.
+ *
+ * Ablation switch (added in the review):
+ *   -Dsionna.cloudViaRadio=true   the cloud path also starts on the same small-cell radio link,
+ *                                 so a device in radio outage can reach neither edge nor cloud.
  *
  * Student: Abdalrheem Hasan Mohammad Salah - An-Najah National University
  */
@@ -46,6 +51,8 @@ public class SionnaNetworkModel extends SampleNetworkModel {
 	}
 
 	private static List<List<RadioLink>> table;   // [apId] -> samples
+	/** If true, cloud traffic also uses the device's small-cell link (outage => WAN failure). */
+	public static final boolean CLOUD_VIA_RADIO = Boolean.getBoolean("sionna.cloudViaRadio");
 	private static long seed = 1;
 
 	public SionnaNetworkModel(int numberOfMobileDevices, String simScenario, String rateTableFile, int iteration) {
@@ -74,7 +81,7 @@ public class SionnaNetworkModel extends SampleNetworkModel {
 			SimLogger.printLine("Cannot read Sionna rate table " + file + ": " + e);
 			System.exit(1);
 		}
-		SimLogger.printLine("Sionna rate table loaded: " + file);
+		SimLogger.printLine("Sionna rate table loaded: " + file + (CLOUD_VIA_RADIO ? " (cloud via radio)" : ""));
 	}
 
 	/** Deterministic position of a device inside the coverage area of its current AP. */
@@ -99,6 +106,9 @@ public class SionnaNetworkModel extends SampleNetworkModel {
 			RadioLink l = getCurrentLink(sourceDeviceId);
 			if (l.outage || l.factorUl <= 0) return 0;      // radio outage -> network failure
 			if (delay > 0) delay = delay / l.factorUl;
+		} else if (CLOUD_VIA_RADIO && destDeviceId == SimSettings.CLOUD_DATACENTER_ID) {
+			RadioLink l = getCurrentLink(sourceDeviceId);
+			if (l.outage || l.factorUl <= 0) return 0;      // no radio access -> no cloud either
 		}
 		return delay;
 	}
@@ -111,6 +121,9 @@ public class SionnaNetworkModel extends SampleNetworkModel {
 			RadioLink l = getCurrentLink(destDeviceId);
 			if (l.outage || l.factorDl <= 0) return 0;
 			if (delay > 0) delay = delay / l.factorDl;
+		} else if (CLOUD_VIA_RADIO && sourceDeviceId == SimSettings.CLOUD_DATACENTER_ID) {
+			RadioLink l = getCurrentLink(destDeviceId);
+			if (l.outage || l.factorDl <= 0) return 0;
 		}
 		return delay;
 	}

@@ -1,0 +1,7 @@
+# Python 3.11+  (radio part of the project)
+sionna==2.2.0          # brings sionna-rt, mitsuba, drjit and torch
+numpy
+matplotlib
+shapely                # An-Najah campus scene from OpenStreetMap
+trimesh
+mapbox_earcut
