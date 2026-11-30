@@ -1,0 +1,70 @@
+\section{Case Study: An-Najah National University New Campus}
+\label{sec:najah}
+\subsection{Building the Campus Digital Twin from OpenStreetMap}
+To apply the whole pipeline to our own university, we built a \mySionna{} scene of the An-Najah New Campus in Nablus without Blender. The campus boundary (OSM way 345017904) and every building and road within a $930\times670$~m box around it were downloaded from the OpenStreetMap API and converted to local east/north coordinates centred at 32.2282$^\circ$N, 35.2222$^\circ$E. A Python builder (\texttt{build\_najah\_scene.py}, using \texttt{shapely} and \texttt{trimesh}) repairs each footprint polygon, extrudes it to a height of 3.5~m per OSM \texttt{building:levels} tag, and writes the meshes and a Mitsuba XML file with ITU radio materials. Faculties without a level tag get four floors, other buildings three, and multipolygon buildings use their outer rings. The result has 82 buildings between 7 and 28~m high: concrete for the faculties and brick for the residential blocks, on a paved concrete ground (the ITU ground models are not defined above 10~GHz). The 14 small cells are placed on a $7\times2$ grid with 65~m spacing inside the campus boundary and snapped to open outdoor pixels. Users are dropped on outdoor pixels within 25~m of the campus boundary and within 55~m of their \myAP{}. Everything else (heights, powers, reuse, link adaptation and the throughput reference of~(\ref{eq:eta})) is identical to Section~\ref{sec:4}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/najah_sinr_3p5GHz.pdf}
+\caption{Downlink \mySINR{} at 3.5~GHz over the An-Najah New Campus, with the OSM building footprints, the faculties and the 14 small cells. The dashed line is the campus boundary.}
+\label{fig:najahmap}
+\end{figure}
+
+\subsection{Radio Results}
+Fig.~\ref{fig:najahmap} shows the downlink \mySINR{} over the campus and Fig.~\ref{fig:najahcdf} compares its distribution with the city centre. The campus behaves very differently from the city centre. Its buildings are separate blocks with wide open spaces between them, so most positions see their own \myAP{} in \myLOS{} (median uplink \mySNR{} 33.1~dB). The same openness lets co-channel \myAP{}s reach them as well. The campus is therefore \emph{interference-limited}: the median downlink \mySINR{} is 14.8~dB, compared with 29.4~dB in the city centre. At 3.5~GHz, 12.8\% of the campus positions are in radio outage. Most of them (11.4\% of all positions) fail in the downlink because of co-channel interference; building shadowing in the uplink accounts for 4.7\%. At 28~GHz the open campus helps: only 15.8\% of the positions are in outage, against 50.0\% in the city centre. The same technology therefore gives very different coverage depending on the site, which is why a site-specific twin is needed for planning \myMEC{} on campus.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/najah_vs_munich_cdf.pdf}
+\caption{\mySINR{} distribution at 3.5~GHz: An-Najah campus (dashed) versus the city-centre scene (solid).}
+\label{fig:najahcdf}
+\end{figure}
+
+\subsection{Edge Computing Results on Campus}
+We repeated the \myECS{} campaign of Section~\ref{sec:4} with the campus rate table (scenario \texttt{SIONNA\_NAJAH\_FR1}: five policies, 1200--2000 devices, three iterations). Table~\ref{tab:najah} and Figs.~\ref{fig:najahfail}--\ref{fig:najahcauses} summarise the results.
+
+\begin{table}[t]
+\centering
+\caption{\myECS{} on the An-Najah campus at 3.5~GHz (mean $\pm$ std over 3 iterations). Radio = tasks lost to radio outage (\% of all tasks).}
+\label{tab:najah}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Dev. & Policy & Failed [\%] & Radio [\%] & Service [s] \\
+\midrule
+\multirow{4}{*}{1200} & \myNET{} & 5.96 $\pm$ 0.30 & 5.07 & 1.95 \\
+ & \myUTIL{} & 13.79 $\pm$ 0.34 & 12.62 & 2.90 \\
+ & \myHYB{} & 12.60 $\pm$ 0.69 & 11.75 & 2.12 \\
+ & \myPHYA{} & \textbf{3.24 $\pm$ 0.81} & \textbf{0.01} & 2.37 \\
+\midrule
+\multirow{4}{*}{1600} & \myNET{} & 7.04 $\pm$ 0.18 & 6.10 & 2.24 \\
+ & \myUTIL{} & 16.06 $\pm$ 0.54 & 10.96 & 6.53 \\
+ & \myHYB{} & 12.21 $\pm$ 0.53 & 11.00 & 3.06 \\
+ & \myPHYA{} & \textbf{6.91 $\pm$ 0.22} & \textbf{0.01} & 3.52 \\
+\midrule
+\multirow{4}{*}{2000} & \myNET{} & 9.01 $\pm$ 1.51 & 7.64 & 3.29 \\
+ & \myUTIL{} & 27.45 $\pm$ 0.45 & 9.20 & 7.13 \\
+ & \myHYB{} & 12.27 $\pm$ 0.60 & 10.70 & 3.86 \\
+ & \myPHYA{} & \textbf{8.20 $\pm$ 1.20} & \textbf{0.01} & 5.12 \\
+\bottomrule
+\multicolumn{5}{l}{\scriptsize \myRAND{}: 30.3 / 37.3 / 43.8\% failed tasks.}
+\end{tabular}}
+\end{table}
+
+On campus, \myHYB{} again loses 10.7--11.8\% of all tasks on radio links in outage, and its total failure rate stays above 12\% at every load. \myPHYA{} cuts the radio failures to 0.01\% and the total failure rate to 3.24\%, 6.91\% and 8.20\%, which is 74.3\%, 43.4\% and 33.2\% below \myHYB{}. It also beats \myNET{} at every load, by 45.6\% at 1200 devices, but only by 1.8\% and 9.0\% at 1600 and 2000 devices. The reason is shown in Fig.~\ref{fig:najahcauses}: the tasks of users in radio outage can only go to the cloud, so at high load the bottleneck moves to the \myWAN{} (10\,825 and 15\,044 \myWAN{} failures per run at 1600 and 2000 devices). A single 28~GHz iteration (\texttt{SIONNA\_NAJAH\_FR2}) gives the same picture: 5.74\% (\myPHYA{}) versus 16.57\% (\myHYB{}) and 6.86\% (\myNET{}) failed tasks at 1200 devices, and 10.39\% versus 13.68\% and 10.50\% at 2000 devices. For the campus, the twin therefore recommends two things: \myPHYA{} orchestration, and better radio planning (frequency plan or \myAP{} positions) to shrink the 12.8\% outage area, which is now the dominant limit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/ecs_fail_najah_fr1.pdf}
+\caption{Failed tasks on the An-Najah campus at 3.5~GHz (log scale, $\pm1$ std).}
+\label{fig:najahfail}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/ecs_causes_najah_fr1.pdf}
+\caption{Failure causes on the An-Najah campus at 2000 devices (3.5~GHz).}
+\label{fig:najahcauses}
+\end{figure}
+

@@ -1,0 +1,99 @@
+\section{System Description}
+\label{sec:2}
+\subsection{Architecture}
+Fig.~\ref{fig:arch} shows the proposed \emph{Sionna-in-the-loop} architecture. An offline Python stage builds a radio digital twin with \mySionna{} 2.2.0 (\myRT{}, \myPHY{}, \mySYS{}) and writes one rate table per frequency band. The Java stage is \myECS{} with a new network model that reads the table, and with the new \myPHYA{} orchestrator. Ray tracing is the costly step, so it is done once per scene and band, as in the ns-3 couplings of \mySionna{}~\cite{zubow2024ns3}.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.85\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 4mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, fill=white},
+  py/.style={box, fill=green!8}, jv/.style={box, fill=blue!7}, io/.style={box, fill=orange!12, shape=rectangle},
+  ar/.style={-{Latex[length=2mm]}, thick}]
+\node[py] (scene) {OSM urban scene\\(Mitsuba XML)};
+\node[py, right=of scene] (rt) {\mySionna{} \myRT{}\\\texttt{RadioMapSolver}\\14 \myAP{}s, 3.5/28 GHz};
+\node[py, right=of rt] (sinr) {UL/DL \mySINR{} maps\\reuse-3 interference};
+\node[py, below=of sinr] (sys) {\mySionna{} \mySYS{}\\\myPHY{} abstraction + \myILLA{}\\\myMCS{}, \myBLER{}, $\mySE_{\myeff}$};
+\node[py, left=of sys] (phy) {\mySionna{} \myPHY{}\\5G NR \myPUSCH{} \myLDPC{}\\(validation)};
+\node[io, left=of phy] (csv) {rate table\\\texttt{.csv}};
+\node[jv, below=7mm of csv] (net) {\texttt{SionnaNetworkModel}\\\myWLAN{}: Eq.~(\ref{eq:newwlan})\\outage $\Rightarrow$ fail};
+\node[jv, right=of net] (orch) {\myPHYA{}\\orchestrator};
+\node[jv, right=of orch] (ecs) {\myECS{} core: mobility,\\load generator, edge/cloud \myVM{}s};
+\draw[ar] (scene) -- (rt); \draw[ar] (rt) -- (sinr); \draw[ar] (sinr) -- (sys);
+\draw[ar, dashed] (phy) -- node[above]{\scriptsize check} (sys);
+\draw[ar] (sys.south) |- ($(phy.south)+(0,-3mm)$) -| (csv.south);
+\draw[ar] (csv) -- (net); \draw[ar] (net) -- (orch); \draw[ar] (orch) -- (ecs);
+\begin{scope}[on background layer]
+\node[draw=green!50!black, dashed, rounded corners, fit=(scene)(rt)(sinr)(sys)(phy), inner sep=2.5mm, label={[green!40!black]above:\textbf{Offline Python stage (\mySionna{} 2.2.0)}}] {};
+\node[draw=blue!60!black, dashed, rounded corners, fit=(net)(orch)(ecs), inner sep=2.5mm, label={[blue!50!black]below:\textbf{Java stage (\myECS{}, tutorial 3)}}] {};
+\end{scope}
+\end{tikzpicture}}
+\caption{Proposed Sionna-in-the-loop \myMEC{} architecture: offline \mySionna{} radio digital twin (top) and \myECS{} with the new network model and orchestrator (bottom).}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Wavelength and Link Budget}
+The carrier wavelength is $\lambda=c/f_c$ with $c\approx3\times10^8$~m/s, and the received power in free space follows the Friis equation
+\begin{equation}
+\label{eq:friis}
+P_r = P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi d}\right)^2,
+\end{equation}
+i.e. $\myrm{FSPL}_{\myrm{dB}} = 20\log_{10}d_{\myrm{m}} + 20\log_{10}f_{\myrm{GHz}} + 32.44$. For the urban micro (\myUMi{}) street-canyon scenario, 3GPP TR~38.901~\cite{3gpp38901} gives below the break-point
+\begin{align}
+\myrm{PL}_{\myLOS} &= 32.4 + 21\log_{10}d_{3\myrm{D}} + 20\log_{10}f_{\myrm{GHz}}, \label{eq:umilos}\\
+\myrm{PL}_{\myNLOS} &= \max\!\big(\myrm{PL}_{\myLOS},\, 35.3\log_{10}d_{3\myrm{D}} + 22.4 \nonumber\\
+&\quad + 21.3\log_{10}f_{\myrm{GHz}} - 0.3(h_{\myUE}-1.5)\big). \label{eq:uminlos}
+\end{align}
+The thermal noise is $N=-174+10\log_{10}B+\myrm{NF}$~dBm and the \mySNR{} is $P_t+G_t+G_r-\myrm{PL}-N$. Table~\ref{tab:budget} evaluates these formulas for an uplink at $d_{2\myrm{D}}=100$~m, a 12~m \myAP{} and a 23~dBm \myUE{}. It shows why \myFRtwo{} needs beamforming: the 28~GHz path loss is about 21~dB higher than at 2.4~GHz, and an $8\times8$ array (about 18~dB) recovers most of it.
+
+\begin{table}[t]
+\centering
+\caption{Wavelength and \myUMi{}-\myLOS{} uplink budget at $d_{2\myrm{D}}=100$~m ($P_t=23$~dBm).}
+\label{tab:budget}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Band & $\lambda$ & $\lambda/2$ & FSPL & PL$_{\myLOS}$ & $N$ & \mySNR{} \\
+ & [cm] & [cm] & [dB] & [dB] & [dBm] & [dB] \\
+\midrule
+Wi-Fi 2.4 GHz (20 MHz) & 12.50 & 6.25 & 80.0 & 82.1 & $-94.0$ & 34.9 \\
+Wi-Fi 5 GHz (80 MHz) & 6.00 & 3.00 & 86.4 & 88.4 & $-88.0$ & 22.5 \\
+NR n78 3.5 GHz (100 MHz) & 8.57 & 4.29 & 83.3 & 85.3 & $-89.0$ & 26.7 \\
+NR n257 28 GHz (400 MHz)$^\dagger$ & 1.07 & 0.54 & 101.4 & 103.4 & $-81.0$ & 18.6 \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize $^\dagger$ with 18 dB array gain at the \myAP{}; NF = 7 dB except n78 (5 dB).}
+\end{tabular}}
+\end{table}
+
+\subsection{Site-Specific Ray Tracing with \mySionna{} \myRT{}}
+We use the built-in Munich scene of \mySionna{} \myRT{}, which was generated from OpenStreetMap with Blender~\cite{sionna2026}, as an urban stand-in for a city centre. The 14 \myAP{}s (equal to the 14 edge data centers of tutorial~3) are placed on a $7\times2$ grid with 110~m spacing and snapped to open street pixels at a height of 12~m. \texttt{RadioMapSolver} computes the path gain $g_j(\mathbf{p})$ from every \myAP{} $j$ to every $4\times4$~m cell at $h_{\myUE}=1.5$~m with up to five interactions (specular reflection, diffraction and refraction) and $10^7$ rays per \myAP{}. Users are only dropped on outdoor pixels. With frequency reuse factor three, channel $c(j)=j \bmod 3$, the downlink \mySINR{} of a user at $\mathbf{p}$ attached to \myAP{} $a$ is
+\begin{equation}
+\label{eq:sinr}
+\mygam_{\mydl}(\mathbf{p}) = \frac{P_{\myAP}G\,g_a(\mathbf{p})}{\sum_{j\neq a,\,c(j)=c(a)} P_{\myAP}G\,g_j(\mathbf{p}) + N_{\myUE}},
+\end{equation}
+and the uplink \mySNR{} is $\mygam_{\myul}=P_{\myUE}Gg_a/N_{\myAP}$ minus a 3~dB interference-over-thermal margin. For every \myAP{}, 400 positions are drawn uniformly from the outdoor pixels within 110~m; a mobile device of \myECS{} that enters the location of \myAP{} $a$ is mapped deterministically to one of these positions.
+
+\subsection{5G NR Link Abstraction with \mySionna{} \mySYS{}}
+\mySionna{} \mySYS{} stores pre-computed \myBLER{} tables of the 5G NR \myLDPC{} code for each \myMCS{} of TS~38.214~\cite{3gpp38214}. Inner-loop link adaptation selects the highest \myMCS{} index $m$ (table 1, up to 64-\myQAM{}) for which $\myBLER{}_m(\mygam)\le 0.1$. The effective spectral efficiency is
+\begin{equation}
+\label{eq:se}
+\mySE_{\myeff}(\mygam) = Q_m\,R_m\,\big(1-\myBLER{}_m(\mygam)\big),
+\end{equation}
+with modulation order $Q_m$ and code rate $R_m$. A link is in \emph{radio outage} when $\mygam<-5$~dB (the lower end of the abstraction) or when even the lowest available \myMCS{} has $\myBLER{}>0.5$. Fig.~\ref{fig:la} compares $\mySE_{\myeff}$ with the Shannon bound $\log_2(1+\mygam)$.
+
+\subsection{PHY-Aware Network Model in \myECS{}}
+The new \texttt{SionnaNetworkModel} keeps the contention behaviour of~(\ref{eq:wlan}) and scales it with the radio quality of the individual user:
+\begin{equation}
+\label{eq:newwlan}
+T^{\myul/\mydl}_{\myWLAN} =
+\begin{cases}
+\dfrac{8D}{3\,r_{\myrm{emp}}(n)\,\eta^{\myul/\mydl}}, & \text{no outage},\\[2mm]
+0 \;(\text{failure}), & \text{radio outage},
+\end{cases}
+\end{equation}
+\begin{equation}
+\label{eq:eta}
+\eta = \frac{\mySE_{\myeff}(\mygam)\,B}{\myrm{median}_{\myFRone}\{\mySE_{\myeff}\}\cdot B_{\myFRone}}.
+\end{equation}
+The median \myFRone{} user thus sees exactly the empirical \myECS{} throughput, cell-edge and \myNLOS{} users are slower or in outage, and \myFRtwo{} users keep the gain of their four times larger bandwidth. \myWAN{} and \myMAN{} delays are unchanged, so the cloud path is assumed to use a separate macro/fibre backhaul.

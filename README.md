@@ -40,3 +40,10 @@ Extensive simulations (3 iterations per device density) demonstrated that our `H
 * `/config`: Contains the simulation setup files (`XML` and `.properties`).
 * `/results`: Contains the compiled Excel statistical analysis and performance charts.
 * `Report.pdf`: The final IEEE-formatted project report detailing the system architecture, mathematical models, and discussion.
+
+## 🛰️ Stage 2: Sionna-in-the-Loop Edge Computing (PHY-aware offloading)
+EdgeCloudSim has no physical layer, so the `HYBRID_BASED` policy above cannot see the radio channel. In the second stage I coupled EdgeCloudSim with **NVIDIA Sionna** (ray tracing + 5G NR link adaptation) and designed a new **`PHY_AWARE`** orchestrator. Everything was evaluated on a city-centre scene and on a scene of the **An-Najah New Campus** that I built from OpenStreetMap.
+
+With a real radio channel, `HYBRID_BASED` loses about 11–12% of the tasks. `PHY_AWARE` brings this down to 1.2–6.2% in the city centre and 3.2–8.2% on the campus.
+
+➡️ Code, report, Colab notebook and results: [`Sionna-PHY-Aware-MEC/`](Sionna-PHY-Aware-MEC/)

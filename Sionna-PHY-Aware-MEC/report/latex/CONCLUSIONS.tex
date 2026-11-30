@@ -1,0 +1,12 @@
+\section{Conclusions and Future Work}
+\label{sec:5}
+This work started from the \myECS{} repository of the GitHub topic \emph{mobile-edge-computing}, kept our earlier \myHYB{} orchestrator, and added what the simulator was missing: a physical layer. A \mySionna{} radio digital twin (ray tracing, 5G NR link adaptation and a validated \myPUSCH{} abstraction) now drives the \myWLAN{} model of \myECS{} user by user. The physical layer changes the conclusions. A policy that looked almost perfect with the empirical model loses about 11\% of the tasks once users stand behind buildings. The proposed \myPHYA{} orchestrator removes almost all radio-induced failures and reduces the total failure rate by 42.6--89.6\% at 3.5~GHz. The 28~GHz stress test shows the limit of any offloading policy when half of the area is uncovered. On our own An-Najah campus, rebuilt from OpenStreetMap, the open layout makes the network interference-limited; \myPHYA{} still cuts the failure rate by 33--74\%, and the twin points to radio planning as the next step.
+
+Future work will follow the research directions of WISLAB:
+(i) \emph{secrecy-aware offloading}: the same ray tracer gives the \mySINR{} at a potential eavesdropper, so the secrecy capacity $C_s=[\log_2(1+\mygam_B)-\log_2(1+\mygam_E)]^+$ can be added to the offloading score~\cite{hamamreh2019pls,hamamreh2017urllc};
+(ii) the spectral-efficiency gains of \myOFDM{} with subcarrier number or power modulation~\cite{jaradat2018snm,hamamreh2020spm} as rate multipliers in the rate table;
+(iii) terrain (Nablus is hilly) and measured materials in the campus twin, validated with an srsRAN/Open5GS test-bed~\cite{iqbal2021tutorial}; and
+(iv) online \mySionna{} \mySYS{} simulation with fast fading and \myHARQ{} inside the \myECS{} event loop.
+
+\section*{Code and Data Availability}
+All scripts (Python/\mySionna{}), Java classes, the An-Najah campus scene, rate tables, raw \myECS{} logs, figures and the Colab notebook are available at \url{https://github.com/AbdalrheemHasanSalah/wireless-networks-projects} (folder \texttt{Sionna-PHY-Aware-MEC}). The earlier \myHYB{} work~\cite{salah2026hybrid} is in the same repository.
