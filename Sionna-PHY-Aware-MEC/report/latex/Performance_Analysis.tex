@@ -1,0 +1,197 @@
+\section{Performance Analysis}
+\label{sec:4}
+\subsection{Simulation Setup}
+Table~\ref{tab:param} lists the parameters. The radio stage uses \mySionna{} 2.2.0 (\myRT{} on Mitsuba~3.9.1/Dr.Jit~1.5.0 with the LLVM CPU back-end; \myPHY{}/\mySYS{} on PyTorch~2.15). The \myECS{} stage uses the unchanged tutorial-3 scenario (14 edge data centers, one cloud data center, nomadic mobility, AR/health/infotainment applications, 15~min simulated time with 1~min warm-up) and is run for 1200, 1600 and 2000 devices. Each \myFRone{} point is averaged over three independent iterations (different simulation seeds and device-to-position mappings); error bars show $\pm$ one standard deviation.
+
+\begin{table}[t]
+\centering
+\caption{Simulation parameters.}
+\label{tab:param}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Scene / ray tracer & Munich (OSM), \mySionna{} \myRT{} \\
+Interactions, rays/\myAP{} & max.\ depth 5 (refl., diffr., refr.), $10^7$ \\
+\myAP{}s, height, spacing & 14, 12 m, $7\times2$ grid, 110 m, reuse 3 \\
+\myFRone{} & 3.5 GHz, 100 MHz, $P_{\myAP}=30$ dBm \\
+\myFRtwo{} & 28 GHz, 400 MHz, $P_{\myAP}=30$ dBm, +18 dB array gain \\
+\myUE{} & 23 dBm, 1.5 m, NF 7/10 dB (\myFRone{}/\myFRtwo{}) \\
+Link adaptation & \mySionna{} \mySYS{} \myILLA{}, \myMCS{} table 1, \myBLER{}$_{\rm target}=0.1$ \\
+Positions per \myAP{} & 400 outdoor points within 110 m \\
+\myPHY{} validation & 5G NR \myPUSCH{}, 24 PRB, 30 kHz SCS, AWGN \\
+\midrule
+\myECS{} & tutorial 3, 14 edge DCs, 1 cloud DC (4 \myVM{}s) \\
+Devices / iterations & 1200, 1600, 2000 / 3 \\
+Policies & \myRAND{}, \myNET{}, \myUTIL{}, \\
+ & \myHYB{}, \myPHYA{} \\
+Penalty / admission & $\alpha=0.25$ s / \myWAN{} $>5$ Mbit/s \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Radio Digital Twin}
+Fig.~\ref{fig:render} shows the ray-traced scene with the 14 small cells and the path-gain map, and Fig.~\ref{fig:sinrmap} the resulting downlink \mySINR{} at 3.5~GHz. Streets in \myLOS{} of an \myAP{} reach more than 30~dB, whereas courtyards and side streets behind buildings fall below the $-5$~dB outage threshold. At 28~GHz the same geometry gives a much more fragmented map, because diffraction around building edges is weak at a wavelength of 1.07~cm.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/render_3p5GHz.png}\\[1mm]
+\includegraphics[width=\linewidth]{Figures/render_28GHz.png}
+\caption{\mySionna{} \myRT{} scene (OpenStreetMap buildings) with the 14 small cells (red) and the ray-traced path-gain map at 3.5~GHz (top) and 28~GHz (bottom).}
+\label{fig:render}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/sinr_map_3p5GHz.pdf}
+\caption{Downlink \mySINR{} map at 3.5~GHz with reuse-3 co-channel interference (grey: buildings).}
+\label{fig:sinrmap}
+\end{figure}
+
+Fig.~\ref{fig:cdf} gives the \mySINR{} distribution of the 5600 user positions that feed \myECS{}. At 3.5~GHz the median downlink (uplink) \mySINR{} is 29.4~dB (22.3~dB) and 9.8\% of the positions are in radio outage. At 28~GHz, even with 18~dB of array gain, the median falls to 3.6~dB ($-2.9$~dB) and 50.0\% of the positions are in outage. This matches the \myFRtwo{} blockage problem reported for millimetre-wave \myMEC{}~\cite{barbarossa2017mmwave} and the link budget of Table~\ref{tab:budget}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/sinr_cdf.pdf}
+\caption{CDF of the uplink and downlink \mySINR{} of the user positions used by \myECS{}.}
+\label{fig:cdf}
+\end{figure}
+
+\subsection{5G NR Link Abstraction and Its Validation}
+Fig.~\ref{fig:la} shows the effective spectral efficiency~(\ref{eq:se}) delivered by \mySionna{} \mySYS{}. It follows the Shannon bound with a gap of 1--3.7~dB (growing with the \myMCS{}) and saturates at 5.3~(UL) and 5.5~(DL)~bit/s/Hz, the highest 64-\myQAM{} \myMCS{} of table~1 after the 10\% \myBLER{} loss. Fig.~\ref{fig:bler} validates the abstraction against a full 5G NR \myPUSCH{} link-level chain of \mySionna{} \myPHY{} (transport-block CRC, rate-matched \myLDPC{}, DMRS-based LS channel estimation, LMMSE detection). The waterfalls agree within about 0.5--1.5~dB. The link-level curves lie slightly to the right, mainly because the link-level receiver has to estimate the channel from the DMRS pilots. The abstraction is therefore slightly optimistic, which is acceptable for a system-level study and is stated as a limitation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/la_curve.pdf}
+\caption{Effective spectral efficiency after \mySionna{} \mySYS{} link adaptation (\myBLER{} target 0.1) compared with Shannon.}
+\label{fig:la}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/pusch_bler.pdf}
+\caption{Transport-block \myBLER{} of 5G NR \myPUSCH{}: \mySionna{} \myPHY{} link-level simulation (solid) versus the \mySionna{} \mySYS{} abstraction (dashed).}
+\label{fig:bler}
+\end{figure}
+
+Fig.~\ref{fig:dist} plots the downlink rate of every position against its distance to the serving \myAP{}, together with the Shannon rate predicted by the 3GPP \myUMi{} \myLOS{}/\myNLOS{} models~(\ref{eq:umilos})--(\ref{eq:uminlos}). A distance-based model would give every user within 110~m several hundred Mbit/s. The ray tracer instead shows outages already at 60~m, wherever a building blocks the street. Only a site-specific model captures this, and it is exactly the information that an offloading decision needs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/rate_vs_distance.pdf}
+\caption{Downlink rate versus distance at 3.5~GHz: ray tracing + link adaptation versus 3GPP \myUMi{} Shannon rates.}
+\label{fig:dist}
+\end{figure}
+\subsection{Edge Computing Results at 3.5 GHz (Sionna-in-the-Loop)}
+All five policies now run on the same \mySionna{}-driven network model. Table~\ref{tab:ecs} summarises the main metrics, and Figs.~\ref{fig:fail}--\ref{fig:causes} show their evolution with the number of devices.
+
+\begin{table*}[t]
+\centering
+\caption{\myECS{} results with the \mySionna{} \myFRone{} network model (mean $\pm$ std over 3 iterations). ``Radio fail.'' = tasks lost because of radio outage on the \myWLAN{} link (\% of all tasks).}
+\label{tab:ecs}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Devices & Policy & Failed tasks [\%] & Radio fail.\ [\%] & Service time [s] & Network delay [s] & Edge util.\ [\%] & Cloud share [\%] \\
+\midrule
+\multirow{5}{*}{1200}
+ & \myRAND{} & 29.72 $\pm$ 1.36 & 5.63 & 2.53 $\pm$ 0.04 & 1.530 & 6.1 & 49.9 \\
+ & \myNET{} & 6.04 $\pm$ 0.20 & 5.16 & \textbf{1.92 $\pm$ 0.01} & 1.190 & 5.0 & 59.6 \\
+ & \myUTIL{} & 12.63 $\pm$ 0.20 & 11.09 & 3.50 $\pm$ 0.42 & 0.148 & 27.9 & 0.0 \\
+ & \myHYB{} & 11.32 $\pm$ 0.38 & 10.43 & 2.17 $\pm$ 0.07 & \textbf{0.136} & 16.1 & 7.8 \\
+ & \myPHYA{} & \textbf{1.18 $\pm$ 0.29} & \textbf{0.01} & 2.13 $\pm$ 0.06 & 0.276 & 16.0 & 15.7 \\
+\midrule
+\multirow{5}{*}{1600}
+ & \myRAND{} & 37.79 $\pm$ 0.51 & 5.63 & 2.75 $\pm$ 0.06 & 1.496 & 9.5 & 50.2 \\
+ & \myNET{} & 7.80 $\pm$ 0.70 & 6.80 & \textbf{2.25 $\pm$ 0.10} & 1.051 & 11.5 & 47.8 \\
+ & \myUTIL{} & 16.44 $\pm$ 1.22 & 10.49 & 6.61 $\pm$ 0.20 & 0.525 & 63.6 & 13.8 \\
+ & \myHYB{} & 11.79 $\pm$ 0.44 & 10.48 & 3.09 $\pm$ 0.10 & \textbf{0.180} & 31.7 & 18.3 \\
+ & \myPHYA{} & \textbf{2.23 $\pm$ 0.45} & \textbf{0.11} & 3.73 $\pm$ 0.14 & 0.387 & 39.6 & 26.1 \\
+\midrule
+\multirow{5}{*}{2000}
+ & \myRAND{} & 42.79 $\pm$ 1.19 & 5.86 & \textbf{3.12 $\pm$ 0.09} & 1.597 & 13.0 & 50.4 \\
+ & \myNET{} & 8.92 $\pm$ 0.78 & 7.46 & 3.56 $\pm$ 0.31 & 0.977 & 33.5 & 39.9 \\
+ & \myUTIL{} & 27.26 $\pm$ 0.86 & 8.00 & 7.17 $\pm$ 0.09 & 1.037 & 71.5 & 32.0 \\
+ & \myHYB{} & 10.87 $\pm$ 0.73 & 8.94 & 4.47 $\pm$ 0.38 & \textbf{0.246} & 54.4 & 31.5 \\
+ & \myPHYA{} & \textbf{6.24 $\pm$ 1.69} & \textbf{0.08} & 6.16 $\pm$ 0.39 & 0.674 & 76.3 & 37.8 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\textbf{The physical layer changes the ranking.} With the empirical network model, \myHYB{} had a failure rate of only 1.6--4.2\%~\cite{salah2026hybrid}. Once each user has its own ray-traced link, \myHYB{} loses 10.9--11.8\% of the tasks, and 8.9--10.5\% of all tasks are lost on radio links in outage (Table~\ref{tab:ecs}, Fig.~\ref{fig:causes}). The reason is the flaw explained in Section~\ref{sec:3}: an outage gives a zero edge delay, which \myHYB{} scores as the best path. \myUTIL{} behaves similarly because it ignores the network. \myNET{} sends 40--60\% of the tasks to the cloud and therefore avoids part of the dead zones by chance, but it still loses 5.2--7.5\% of the tasks to radio outage.
+
+\textbf{\myPHYA{} removes almost all radio failures.} The outage guard reduces the tasks lost to the radio from 8.9--10.5\% (\myHYB{}) to at most 0.11\%, a reduction of more than 98.8\%. The total failure rate drops to 1.18\%, 2.23\% and 6.24\% at 1200, 1600 and 2000 devices. Compared with \myHYB{} this is a reduction of 89.6\%, 81.1\% and 42.6\%; compared with the best baseline, \myNET{}, it is 80.5\%, 71.4\% and 30.0\% (Fig.~\ref{fig:fail}).
+
+\textbf{Design iteration.} A first version of \myPHYA{} sent every task of an outage user to the cloud and otherwise used the \myHYB{} score. At 2000 devices it still failed 10.1\% of the tasks, 13{,}318 of them on the congested \myWAN{}. Adding \myWAN{} admission control (Algorithm~\ref{alg:phy}: radio-capable users use the cloud only while the \myWAN{} offers more than 5~Mbit/s) keeps the \myWAN{} free for users that have no other option. This brought the failure rate down to 6.2\%.
+
+\textbf{Price of reliability.} \myPHYA{} keeps more tasks on the edge (edge utilisation 76\% at 2000 devices). Its average service time is equal to that of \myHYB{} at 1200 devices but higher at 1600 and 2000 devices (Fig.~\ref{fig:service}). At 2000 devices about 1.7\% of the tasks fail because the edge \myVM{}s are full. \myNET{} offers the lowest service time at high load, but it fails 43\% more tasks. The service time is averaged over \emph{completed} tasks only, so policies that drop the difficult (cell-edge) tasks look faster. The radio-blind policies benefit from this effect.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/ecs_fail_fr1.pdf}
+\caption{Percentage of failed tasks versus number of devices (3.5 GHz, log scale, $\pm1$ std).}
+\label{fig:fail}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/ecs_causes_fr1.pdf}
+\caption{Failure causes at 2000 devices (3.5 GHz). Radio/\myWLAN{} failures are radio outages from the \mySionna{} link model. \myRAND{} (42.8\%, dominated by \myWAN{} failures) is omitted for scale.}
+\label{fig:causes}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/ecs_service_fr1.pdf}
+\caption{Average service time of completed tasks (3.5 GHz).}
+\label{fig:service}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/ecs_cloud_fr1.pdf}
+\caption{Share of tasks offloaded to the cloud (3.5 GHz).}
+\label{fig:cloud}
+\end{figure}
+
+\subsection{Stress Test at 28 GHz}
+Fig.~\ref{fig:causesfr2} repeats the experiment with the 28~GHz rate table (two iterations, 1200 and 2000 devices), where 50\% of the positions are in radio outage. \myHYB{} now fails 57.4\% and 53.9\% of the tasks, almost all of them on the radio link. \myPHYA{} again removes the radio failures (at most 0.02\% of the tasks) and lowers the failure rate to 36.3\% and 43.1\%, a reduction of 36.8\% and 20.0\% compared with \myHYB{}. Half of the users, however, have only the cloud path left, so the \myWAN{} becomes the bottleneck: 56\,045 (1200 devices) and 108\,598 (2000 devices) \myWAN{} failures per run. \myNET{} ends lower (25.0\% and 36.4\%) because it spreads the load and leaves part of the outage users unserved instead of congesting the \myWAN{}. The lesson is that \emph{no offloading policy can compensate for a 50\% coverage hole}. \myFRtwo{} edge computing needs a denser deployment, beam management, multi-connectivity or reconfigurable surfaces~\cite{barbarossa2017mmwave}, and a site-specific twin such as ours is the right tool to plan it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/ecs_causes_fr2.pdf}
+\caption{Failure causes at 2000 devices with the 28~GHz \mySionna{} network model.}
+\label{fig:causesfr2}
+\end{figure}
+
+\subsection{Robustness Checks}
+\label{sec:robust}
+Two modelling choices shape the gain of \myPHYA{}, so we tested both at 3.5~GHz in the city centre (Table~\ref{tab:robust}; two iterations for \myNET{} and \myPHYA{}, one for \myHYB{}).
+
+\emph{Ray-tracing holes.} In the 3.5~GHz table, 453 of the 549 outage samples (82.5\%) have no ray-traced path to their \myAP{} at all, at a median distance of only 100~m. We replaced their path gain by the 3GPP TR~38.901 UMi NLOS path loss, kept the interference of the nearest valid sample and reused the table's own \mySionna{} \mySYS{} mapping. Outage drops from 9.8\% to 2.0\%. \myPHYA{} still has the lowest failure rate at 1200 devices (1.07\%, i.e., $-37$\% against \myNET{} and $-75$\% against \myHYB{}) and ties with \myNET{} at 2000 devices.
+
+\emph{Separate cloud backhaul.} By default the \myWAN{} delay does not depend on the small-cell link, so a device in radio outage can still reach the cloud. When the cloud path also needs the small-cell link, the outage users are lost under every policy and the three policies converge (11.4--11.8\% at 1200 and 13.4--14.2\% at 2000 devices). Most of the large gain of \myPHYA{} therefore comes from steering outage users to a second path; the outage guard is most valuable with multi-connectivity (macro cell, second \myAP{} or another radio access technology).
+
+\begin{table*}[t]
+\centering
+\caption{Robustness checks, city centre, 3.5~GHz: failed tasks [\%].}
+\label{tab:robust}
+\begin{tabular}{llccc}
+\hline
+Check & Devices & \myHYB{} & \myNET{} & \myPHYA{} \\
+\hline
+Baseline (Table~\ref{tab:ecs}) & 1200 & 11.32 & 6.04 & \textbf{1.18} \\
+ & 2000 & 10.87 & 8.92 & \textbf{6.24} \\
+3GPP fill of no-path cells & 1200 & 4.31 & 1.71 & \textbf{1.07} \\
+ & 2000 & 4.19 & \textbf{3.77} & 4.23 \\
+Cloud via small-cell link & 1200 & 11.60 & \textbf{11.40} & 11.83 \\
+ & 2000 & 14.19 & \textbf{13.43} & 13.96 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Limitations}
+The radio maps are static: they capture large-scale fading and blockage but not fast fading, \myHARQ{} dynamics or scheduling-dependent interference. The scene is an OSM city centre without measured material properties, devices stay on the \myAP{} of their \myECS{} location (no best-server association or handover), and the \mySionna{} tables start at \myMCS{}~3, so very-low-\mySINR{} users are counted as outage. With three iterations the 95\% confidence intervals are about $\pm$0.6--1.2 points, so smaller differences are not significant. As Section~\ref{sec:robust} shows, the unchanged \myWAN{} model favours policies that move outage users to the cloud.

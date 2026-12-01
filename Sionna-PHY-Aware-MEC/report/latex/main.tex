@@ -1,0 +1,62 @@
+\documentclass[a4paper,10pt]{IEEEtran}
+\newcommand{\DocTitleText}{Sionna-in-the-Loop Edge Computing: PHY-Aware Task Offloading with Ray-Traced 5G Links in \myECS{}}
+\newcommand{\DocAuthorBlock}{\IEEEauthorblockA{Abdalrheem Hasan Mohammad Salah and Jehad M.~Hamamreh}}
+\newcommand{\DocAffiliation}{\IEEEauthorblockN{Department of Computer Science, An-Najah National University, Nablus, Palestine}}
+\newcommand{\DocEmails}{Web: www.Wislabi.com; Email: abdalrheemsalah889@najah.edu, jehad.hamamreh@najah.edu}
+
+\usepackage{silence}
+\WarningFilter{latex}{Command \showhyphens has changed}
+\WarningFilter{caption}{Unknown document class}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{balance}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\let\labelindent\relax
+\usepackage{mathtools,bm}
+\usepackage{array,multirow,booktabs}
+\usepackage{hyphenat}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{url}
+
+\input{MyDEF}
+
+\microtypesetup{stretch=20,shrink=20}
+\color{black!80}
+\makeatletter
+\def\tablename{Table}
+\makeatother
+\setlength{\columnsep}{16pt}
+
+\begin{document}
+
+\title{\DocTitleText}
+\author{\DocAuthorBlock\\\DocAffiliation\\\DocEmails}
+
+\maketitle
+\pagestyle{empty}
+\thispagestyle{empty}
+
+\input{Abstract}
+\input{Introduction}
+\input{Background}
+\input{System_Description}
+\input{PHY_Aware_Offloading}
+\input{Performance_Analysis}
+\input{Najah_Case_Study}
+\input{CONCLUSIONS}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{References}
+\end{document}

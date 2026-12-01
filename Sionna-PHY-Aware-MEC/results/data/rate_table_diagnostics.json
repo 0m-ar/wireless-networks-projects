@@ -1,0 +1,95 @@
+[
+ {
+  "table": "rate_table_28GHz.csv",
+  "positions": 5600,
+  "outage": 2798,
+  "outage_pct": 49.96,
+  "no_path": 564,
+  "no_path_share_of_outage_pct": 20.2,
+  "no_path_dist_min_m": 54.4,
+  "no_path_dist_median_m": 97.7,
+  "no_path_per_ap": {
+   "0": 62,
+   "1": 69,
+   "2": 28,
+   "3": 28,
+   "4": 60,
+   "5": 89,
+   "6": 31,
+   "7": 6,
+   "8": 11,
+   "9": 128,
+   "10": 13,
+   "11": 12,
+   "12": 7,
+   "13": 20
+  }
+ },
+ {
+  "table": "rate_table_3p5GHz.csv",
+  "positions": 5600,
+  "outage": 549,
+  "outage_pct": 9.8,
+  "no_path": 453,
+  "no_path_share_of_outage_pct": 82.5,
+  "no_path_dist_min_m": 66.6,
+  "no_path_dist_median_m": 100.0,
+  "no_path_per_ap": {
+   "0": 50,
+   "1": 43,
+   "2": 25,
+   "3": 21,
+   "4": 47,
+   "5": 68,
+   "6": 27,
+   "7": 1,
+   "8": 14,
+   "9": 112,
+   "10": 9,
+   "11": 10,
+   "12": 6,
+   "13": 20
+  }
+ },
+ {
+  "table": "rate_table_najah_28GHz.csv",
+  "positions": 5600,
+  "outage": 886,
+  "outage_pct": 15.82,
+  "no_path": 513,
+  "no_path_share_of_outage_pct": 57.9,
+  "no_path_dist_min_m": 4.0,
+  "no_path_dist_median_m": 45.3,
+  "no_path_per_ap": {
+   "0": 2,
+   "1": 1,
+   "2": 28,
+   "4": 3,
+   "5": 129,
+   "6": 18,
+   "7": 2,
+   "8": 1,
+   "9": 308,
+   "10": 20,
+   "12": 1
+  }
+ },
+ {
+  "table": "rate_table_najah_3p5GHz.csv",
+  "positions": 5600,
+  "outage": 717,
+  "outage_pct": 12.8,
+  "no_path": 103,
+  "no_path_share_of_outage_pct": 14.4,
+  "no_path_dist_min_m": 31.2,
+  "no_path_dist_median_m": 49.5,
+  "no_path_per_ap": {
+   "2": 11,
+   "3": 2,
+   "4": 3,
+   "5": 68,
+   "6": 4,
+   "9": 15
+  }
+ }
+]

@@ -1,0 +1,20 @@
+\section{Original Repository, Previous Work and Related Work}
+\label{sec:bg}
+\subsection{The Original \myECS{} Idea}
+\myECS{}~\cite{sonmez2018edgecloudsim} builds on CloudSim and adds (i) a \emph{nomadic mobility} model in which devices dwell at locations of different attractiveness, each covered by one \myWLAN{} \myAP{} and one edge data center, (ii) a load generator in which AR, health and infotainment applications create Poisson tasks with given upload/download sizes and lengths, (iii) edge and cloud \myVM{}s, and (iv) a network model. In tutorial~3 the \myWLAN{} delay of a task of $D$~kB is
+\begin{equation}
+\label{eq:wlan}
+T_{\myWLAN} = \frac{8D}{3\,r_{\myrm{emp}}(n)},
+\end{equation}
+where $r_{\myrm{emp}}(n)$ is a measured 802.11n per-client throughput for $n$ active clients (scaled by three for 802.11ac). The \myWAN{} delay uses a second measured table and the \myMAN{} uses an M/M/1 queue. A delay of zero means that the link cannot carry the task and the task fails. The edge orchestrator decides for every task whether to use the edge or the cloud; the repository ships the \myRAND{}, \myNET{} (\myWAN{} bandwidth $>5$~Mbit/s $\Rightarrow$ cloud) and \myUTIL{} (edge utilisation $>75\%$ $\Rightarrow$ cloud) policies.
+
+\subsection{Our Previous Extension: \myHYB{}}
+Our earlier policy~\cite{salah2026hybrid} scores the edge and cloud paths with
+\begin{equation}
+\label{eq:hyb}
+S_x = T^{\myul}_x + T^{\mydl}_x + \alpha\,\frac{U_x}{100-U_x}, \quad x\in\{\myrm{edge},\myrm{cloud}\},
+\end{equation}
+where $U_x$ is the average CPU utilisation in percent (clamped to 99) and $\alpha=0.25$~s follows the M/M/1 waiting time $\rho/(1-\rho)$. A residual-capacity check (\texttt{hasAvailableVm}) is applied first. \myHYB{} removed more than 99\% of the edge-\myVM{}-capacity failures of \myNET{} and reduced the mean network delay by 62--85\%.
+
+\subsection{Related Work}
+Joint radio and computation optimisation is well studied: multicell MIMO precoding with CPU allocation~\cite{sardellitti2015joint}, multi-server task assignment with power control~\cite{tran2019joint}, and learning offloading decisions from channel gains~\cite{huang2020droo}. For millimetre waves, blockage makes multi-link offloading necessary~\cite{barbarossa2017mmwave}. Digital-twin-assisted offloading has been studied with abstract twins~\cite{dai2021dt,sun2020dt}; a ray-traced scene is a far more physical twin. \mySionna{} has been coupled to ns-3~\cite{zubow2024ns3,ropitault2025siolena}, but not to \myECS{}. The wireless research of WISLAB~\cite{hamamreh2019pls,hamamreh2017urllc,jaradat2018snm,jaradat2019modopt,hamamreh2020spm,kirik2023superposition,iqbal2021tutorial} motivates two of our design choices: the 5G NR small cell co-located with the edge host follows the open-source 5G deployment of~\cite{iqbal2021tutorial}, and the \mySINR{} maps produced here are exactly the input required by \mySINR{}-based physical-layer security~\cite{hamamreh2019pls}, which we outline as a secrecy-aware extension in Section~\ref{sec:5}.

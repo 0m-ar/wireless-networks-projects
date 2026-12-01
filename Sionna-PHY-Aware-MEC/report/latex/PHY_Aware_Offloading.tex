@@ -1,0 +1,53 @@
+\section{Proposed \myPHYA{} Task Offloading}
+\label{sec:3}
+\subsection{Why \myHYB{} Is Not Enough}
+In \myECS{} a delay of zero signals that a path cannot carry the task. The score~(\ref{eq:hyb}) of \myHYB{} accepts any delay $\ge0$, so a path with zero delay obtains the \emph{lowest} score and is selected. With the original empirical model this happens only when the \myWLAN{} table overflows; with a physical layer it happens for every user in radio outage, i.e. behind buildings or at the cell edge. \myHYB{} then sends exactly those tasks to the edge over a link that cannot carry them.
+
+\subsection{Algorithm}
+\myPHYA{} (Algorithm~\ref{alg:phy}, Fig.~\ref{fig:flow}) uses the radio state of the device delivered by \mySionna{}: (i) if the device's link to its \myAP{} is in radio outage the task is sent to the cloud over the \myWAN{}; (ii) a path is valid only if both its uplink and downlink delays are strictly positive; (iii) among valid paths with residual \myVM{} capacity, the \myHYB{} score~(\ref{eq:hyb}) is minimised. The extra work per task is one table look-up, so the complexity stays $\mathcal{O}(V)$ in the number of \myVM{}s $V$.
+
+\begin{algorithm}[t]
+\caption{\myPHYA{} offloading decision for task $k$}
+\label{alg:phy}
+\small
+\begin{algorithmic}[1]
+\Require device $u$, \myAP{} $a$, Sionna link $\ell=(\mygam_{\myul},\mygam_{\mydl},\eta,\myrm{outage})$
+\If{$\ell.\myrm{outage}$} \Return cloud \Comment{radio-outage guard}
+\EndIf
+\State $T^{e}\gets T^{\myul}_{e}+T^{\mydl}_{e}$ \Comment{Eq.~(\ref{eq:newwlan})}
+\State $T^{c}\gets T^{\myul}_{c}+T^{\mydl}_{c}$ \Comment{\myWAN{}}
+\State $v_x \gets (T^{\myul}_x>0) \wedge (T^{\mydl}_x>0)$, $x\in\{e,c\}$
+\State $k_x\gets$ \texttt{hasAvailableVm}$(x)$, $x\in\{e,c\}$
+\If{$v_e\wedge k_e$ \textbf{and not} $(v_c\wedge k_c)$} \Return edge
+\ElsIf{$v_c\wedge k_c$ \textbf{and not} $(v_e\wedge k_e)$} \Return cloud
+\ElsIf{$v_e\wedge k_e\wedge v_c\wedge k_c$}
+\State \Return $\arg\min_{x\in\{e,c\}} \; T^{x} + \alpha\,U_x/(100-U_x)$
+\Else \ \Return the path whose network is valid (edge first)
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.92\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm,
+  st/.style={draw, rounded corners=6pt, fill=gray!10, align=center, inner sep=3pt},
+  pr/.style={draw, fill=blue!6, align=center, inner sep=3pt, text width=33mm},
+  dc/.style={draw, diamond, aspect=2.4, fill=orange!12, align=center, inner sep=1pt},
+  ar/.style={-{Latex[length=1.8mm]}, thick}]
+\node[st] (s) {Task $k$ arrives from device $u$ at \myAP{} $a$};
+\node[pr, below=of s] (l) {Look up Sionna link of $(u,a)$:\\ $\mygam_{\myul},\mygam_{\mydl},\eta$, outage};
+\node[dc, below=of l] (o) {Radio\\outage?};
+\node[st, right=8mm of o, fill=red!10] (c1) {Cloud (\myWAN{})};
+\node[pr, below=of o] (d) {PHY-scaled delays (\ref{eq:newwlan}),\\ \myWAN{} delays, \myVM{} capacity};
+\node[dc, below=of d] (v) {Both paths\\valid \& free?};
+\node[pr, below=of v] (sc) {Score $T^x+\alpha\frac{U_x}{100-U_x}$\\ choose the minimum};
+\node[st, right=8mm of v, text width=22mm] (one) {Only one valid\\path: take it};
+\draw[ar] (s) -- (l); \draw[ar] (l) -- (o);
+\draw[ar] (o) -- node[above]{yes} (c1);
+\draw[ar] (o) -- node[right]{no} (d); \draw[ar] (d) -- (v);
+\draw[ar] (v) -- node[right]{yes} (sc); \draw[ar] (v) -- node[above]{no} (one);
+\end{tikzpicture}}
+\caption{Decision workflow of the proposed \myPHYA{} policy.}
+\label{fig:flow}
+\end{figure}

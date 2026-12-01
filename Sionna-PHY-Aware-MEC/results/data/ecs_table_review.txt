@@ -1,0 +1,12 @@
+cvr   SIONNA_FR1 1200 NETWORK_BASED      n=2 fail=11.40 ci95=12.49 radio=10.61 wan=72 serv=1.92 cloud%=55.4
+cvr   SIONNA_FR1 1200 HYBRID_BASED       n=1 fail=11.60 ci95=nan radio=0.00 wan=15716 serv=2.03 cloud%=17.0
+cvr   SIONNA_FR1 1200 PHY_AWARE          n=2 fail=11.83 ci95=2.08 radio=0.01 wan=16174 serv=2.07 cloud%=17.5
+cvr   SIONNA_FR1 2000 NETWORK_BASED      n=2 fail=13.43 ci95=6.29 radio=12.21 wan=93 serv=3.12 cloud%=38.7
+cvr   SIONNA_FR1 2000 HYBRID_BASED       n=1 fail=14.19 ci95=nan radio=0.02 wan=32006 serv=4.53 cloud%=41.9
+cvr   SIONNA_FR1 2000 PHY_AWARE          n=2 fail=13.96 ci95=3.47 radio=0.01 wan=30492 serv=4.02 cloud%=38.5
+fix   SIONNA_FR1 1200 NETWORK_BASED      n=2 fail=1.71 ci95=1.09 radio=0.81 wan=0 serv=2.01 cloud%=58.2
+fix   SIONNA_FR1 1200 HYBRID_BASED       n=1 fail=4.31 ci95=nan radio=3.17 wan=0 serv=2.41 cloud%=11.2
+fix   SIONNA_FR1 1200 PHY_AWARE          n=2 fail=1.07 ci95=1.17 radio=0.00 wan=0 serv=2.36 cloud%=11.8
+fix   SIONNA_FR1 2000 NETWORK_BASED      n=2 fail=3.77 ci95=3.54 radio=1.62 wan=0 serv=4.54 cloud%=39.9
+fix   SIONNA_FR1 2000 HYBRID_BASED       n=1 fail=4.19 ci95=nan radio=1.58 wan=806 serv=4.92 cloud%=35.7
+fix   SIONNA_FR1 2000 PHY_AWARE          n=2 fail=4.23 ci95=5.25 radio=1.53 wan=0 serv=5.67 cloud%=38.0

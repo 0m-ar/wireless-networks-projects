@@ -1,0 +1,19 @@
+\section{Introduction}
+\label{sec:1}
+Multi-access edge computing (\myMEC{}) moves cloud resources to the edge of the radio access network so that delay-critical applications such as augmented reality (AR), e-health and infotainment can offload computation over a single wireless hop~\cite{mao2017survey,mach2017mobile}. Whether a task should run on an edge virtual machine (\myVM{}) or in the remote cloud depends on two coupled resources: the computing capacity of the servers and the \emph{radio} link that carries the task input and output. The communication-centric literature models the offloading delay as $D/R$, where $R=B\log_2(1+\mySINR{})$ is set by the physical layer~\cite{mao2017survey,sardellitti2015joint,tran2019joint}.
+
+The open-source simulator \myECS{}~\cite{sonmez2018edgecloudsim,ecsgithub}, one of the most used repositories of the GitHub topic \emph{mobile-edge-computing}, models mobility, edge/cloud data centers and the \myWLAN{}/\myMAN{}/\myWAN{} network. Its wireless access, however, is an \emph{empirical} throughput table that depends only on the number of users connected to an access point (\myAP{}); there is no carrier frequency, path loss, shadowing, \mySINR{}, modulation and coding scheme (\myMCS{}) or block error rate (\myBLER{}). Two users of the same \myAP{} therefore always see the same rate, and a user behind a building is served as well as a user in line of sight (\myLOS{}). The authors of \myECS{} list a cellular/5G access model as a missing feature.
+
+In our previous work~\cite{salah2026hybrid} we extended the tutorial-3 orchestrator of \myECS{} with a cross-layer \myHYB{} policy (residual-\myVM{}-capacity check and an M/M/1 load penalty), which cut \myVM{}-capacity failures by 99.3\% at 2000 devices. Because the network model has no physical layer, that policy is blind to the radio channel.
+
+This paper closes the gap with NVIDIA \mySionna{}~\cite{sionna2026,hoydis2023sionnart}. The contributions are:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Site-specific radio digital twin.} \mySionna{} \myRT{} ray-traces an OpenStreetMap-based urban scene with 14 street-level 5G small cells (one per \myECS{} edge data center) at 3.5~GHz (\myFRone{}) and 28~GHz (\myFRtwo{}) and produces \mySINR{} maps with co-channel interference.
+\item \textbf{Link abstraction with 5G NR.} \mySionna{} \mySYS{} (\myPHY{} abstraction and inner-loop link adaptation, \myBLER{} target 0.1) maps every user position to an \myMCS{}, a \myBLER{} and an effective spectral efficiency; a \mySionna{} \myPHY{} 5G NR \myPUSCH{} link-level simulation (\myLDPC{}, LS channel estimation, LMMSE detection) validates the abstraction.
+\item \textbf{Sionna-in-the-loop \myECS{}.} A new \texttt{SionnaNetworkModel} injects the per-user radio quality and radio outage into \myECS{} while keeping its contention model.
+\item \textbf{\myPHYA{} orchestrator.} A new policy that adds a radio-outage guard to \myHYB{} and fixes a flaw in which a zero (unavailable) delay was scored as the best path.
+\item \textbf{An-Najah campus twin.} A Blender-free builder that turns OpenStreetMap data of the An-Najah National University New Campus into a \mySionna{} scene, and the full evaluation on that campus.
+\end{enumerate}
+To our knowledge this is the first coupling of \myECS{} with a ray-traced 5G link model; earlier \mySionna{} couplings target ns-3 and OpenAirInterface~\cite{zubow2024ns3,ropitault2025siolena}.
+
+The rest of the paper is organised as follows. Section~\ref{sec:bg} explains the original repository and our previous extension. Section~\ref{sec:2} describes the system and radio model, Section~\ref{sec:3} the proposed orchestrator, Section~\ref{sec:4} the results, Section~\ref{sec:najah} the An-Najah campus case study, and Section~\ref{sec:5} concludes.
