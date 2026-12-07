@@ -1,0 +1,38 @@
+name: ns-3 backhaul smoke tests
+on:
+  push:
+    branches: [simulation/ns3-backhaul]
+    paths:
+      - 'simulation/ns3/**'
+      - '.github/workflows/ns3-backhaul.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y g++ cmake ninja-build
+      - name: Download pinned ns-3
+        run: |
+          git clone --depth 1 --branch ns-3.46.1 https://github.com/nsnam/ns-3-dev-git.git "$RUNNER_TEMP/ns3"
+          cp simulation/ns3/backhaul-baseline.cc "$RUNNER_TEMP/ns3/scratch/"
+      - name: Configure and build
+        working-directory: ${{ runner.temp }}/ns3
+        run: |
+          ./ns3 configure --build-profile=optimized --enable-modules=wifi,applications,flow-monitor,internet,mobility
+          ./ns3 build backhaul-baseline -j 2
+      - name: Run smoke tests and check forwarding
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/ns3-output"
+          python3 simulation/ns3/smoke.py --ns3-root "$RUNNER_TEMP/ns3" --out "$GITHUB_WORKSPACE/ns3-output"
+      - name: Upload raw results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ns3-backhaul-smoke
+          path: ns3-output/
+          if-no-files-found: warn
