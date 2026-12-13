@@ -1,0 +1,48 @@
+{
+  "session_s": 4,
+  "slot_s": 6,
+  "windows": 24,
+  "rate_floor": 20,
+  "rate_ceiling": 320,
+  "search_steps": 4,
+  "loss_budget_pct": 1.0,
+  "min_delivery_ratio": 0.95,
+  "active_rtt_budget_ms": null,
+  "increase_mbps": 12,
+  "decrease_factor": 0.8,
+  "clean_windows": 2,
+  "conservative_fraction": 0.7,
+  "tcp_reference_mbps": 271.12,
+  "sim": {
+    "dt_s": 0.05,
+    "buffer_mbit": 4.0,
+    "base_rtt_ms": 8.0,
+    "base_capacity_mbps": 260,
+    "setup_s": 0.25,
+    "feedback_s": 0.4,
+    "noise_ms": 1.5,
+    "capacity_noise_fraction": 0.025,
+    "step_capacity_fraction": 0.52,
+    "recovery_initial_fraction": 0.55,
+    "competing_fraction": 0.46,
+    "repeat_capacity_fractions": [
+      1,
+      0.65,
+      0.88,
+      0.45,
+      1,
+      0.68
+    ]
+  },
+  "real": {
+    "main": "192.0.2.11",
+    "satellite": "192.0.2.15",
+    "phone": "192.0.2.12",
+    "interface": "Ethernet",
+    "distribution": "Ubuntu",
+    "port": 5201,
+    "cross_port": 5202,
+    "cross_mbps": 100,
+    "idle_active_warning": true
+  }
+}

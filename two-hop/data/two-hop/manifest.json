@@ -1,0 +1,91 @@
+{
+  "status": "completed",
+  "primary_trials": 10800,
+  "sensitivity_trials": 39600,
+  "seed_range": [
+    4001,
+    4100
+  ],
+  "design": [
+    [
+      "dual24",
+      "2.4GHz-20",
+      0,
+      0.04
+    ],
+    [
+      "shared5",
+      "5GHz-80",
+      0.5,
+      0.04
+    ],
+    [
+      "wired",
+      "ethernet",
+      0,
+      0
+    ],
+    [
+      "split5",
+      "5GHz-80",
+      0,
+      0.04
+    ],
+    [
+      "split5_20",
+      "5GHz-20",
+      0,
+      0.04
+    ],
+    [
+      "ideal24",
+      "2.4GHz-20",
+      0,
+      0
+    ],
+    [
+      "ideal5",
+      "5GHz-80",
+      0.5,
+      0
+    ],
+    [
+      "share40",
+      "5GHz-80",
+      0.4,
+      0.04
+    ],
+    [
+      "share60",
+      "5GHz-80",
+      0.6,
+      0.04
+    ],
+    [
+      "low24",
+      "2.4GHz-20",
+      0,
+      0.02
+    ],
+    [
+      "high24",
+      "2.4GHz-20",
+      0,
+      0.08
+    ]
+  ],
+  "access_mbps": {
+    "ethernet": 1000.0,
+    "2.4GHz-20": 66.66666666666666,
+    "5GHz-20": 66.66666666666666,
+    "5GHz-80": 266.66666666666663
+  },
+  "backhaul_mbps": 199.4140625,
+  "access_hash": "1141ccc1f041a976cd2aaa377b2d74f3d6393c5423f99cccd746d775aa82982e",
+  "backhaul_hash": "46b84899acf87c9b377f5da722c98fa3ea27f21da50d513a7cdc1bf7ffc44522",
+  "summary_hash": "aba8100027f9afc817eb0b843e2af657075ed46b49285c2577710532e462673a",
+  "matches_to_prior_medians": 324,
+  "demand_hash": "c6bf943f9ed40aa0d083d881d1463404cc1215b648ce766bd83dd84422c62d15",
+  "bootstrap": 2000,
+  "uncertain": 0
+}

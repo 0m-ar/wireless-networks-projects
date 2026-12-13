@@ -1,0 +1,6 @@
+# Preserve exact replay inputs and checksums across operating systems.
+/two-hop/** -text whitespace=cr-at-eol
+*.pptx binary
+*.pdf binary
+*.zip binary
+*.gz binary

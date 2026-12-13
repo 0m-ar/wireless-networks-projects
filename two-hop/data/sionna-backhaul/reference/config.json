@@ -1,0 +1,14 @@
+{
+  "frequency_hz": 5000000000,
+  "frequency_verified": false,
+  "tx_xyz_m": [0, 0, 1.5],
+  "rx_xyz_m": [9, 0, 1.5],
+  "tx_power_dbm": 20,
+  "wall_center_x_m": 4,
+  "wall_width_m": 4,
+  "wall_height_m": 3,
+  "wall_material": "concrete",
+  "wall_material_thickness_m": 0.20,
+  "array": {"num_rows": 1, "num_cols": 1, "pattern": "iso", "polarization": "V"},
+  "solver": {"seed": 42, "max_depth": 2, "samples_per_src": 100000, "max_num_paths_per_src": 20000, "los": true, "refraction": true, "specular_reflection": true, "diffuse_reflection": false, "diffraction": false, "edge_diffraction": false, "synthetic_array": true}
+}
