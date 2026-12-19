@@ -10,7 +10,7 @@ D.add(D.gl({id:'title',title:'Opening question',plain:true,steps:0,A:{t:15},B:{t
  html:`<div class="abs view" id="hero" style="inset:0"></div><div class="abs" style="inset:0;background:linear-gradient(90deg,#0a0f1a 0,#0a0f1af0 30%,#0a0f1a00 58%);pointer-events:none"></div>
  <div class="abs" style="left:96px;top:104px;width:900px"><h1 style="font:700 82px/1.04 var(--disp);letter-spacing:-.024em">Timely UDP Delivery and Recovery in Simulated Two-Hop Wi-Fi 6 Networks</h1>
  <p style="font:500 40px/1.3 var(--disp);color:var(--ok);margin-top:44px;max-width:760px">When a wireless path slows down, should the sender find the cause before it slows down too?</p></div>
- <div class="abs" style="left:96px;bottom:84px"><p style="font:600 38px/1.3 var(--disp)">Omar Abdallah Mohammad Alsaeed</p><p class="lead" style="margin-top:6px;font-size:31px">Department of Computer Science, Wireless Networks<br>An-Najah National University</p></div>`,
+ <div class="abs" style="left:96px;bottom:84px"><p style="font:600 38px/1.3 var(--disp)">Omar Abdallah Mohammad Alsaeed</p><p class="lead" style="margin-top:6px;font-size:31px">Department of Computer Science, Wireless Networks<br>An-Najah National University<br>Course instructor: Dr. Jehad M. Hamamreh</p></div>`,
  enter(){const v=D.view;v.mount($('#hero',this.el),1920,1080,{shift:[-400,-20],controls:false,labels:false});v.traffic=true;v.other=false;v.ray=false;v.obs=false;v.mode='persp';v.load('G7')},
  skip(){D.view.skip()},restart(){D.view.load('G7')},
  frame(t,dt){const v=D.view;v.frame(dt);const o=(t%16)>8;if(v.obs!==o&&t>6)v.obstruct(o)}}));

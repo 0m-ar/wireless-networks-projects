@@ -2,6 +2,8 @@
 
 Omar Abdallah Mohammad Alsaeed · Wireless Networks · An-Najah National University
 
+Course instructor: Dr. Jehad M. Hamamreh
+
 **Question.** When a two-hop wireless backhaul slows down, should a UDP sender find the cause before it reduces its rate? And what does the reduction cost after the path recovers?
 
 ## Start here
