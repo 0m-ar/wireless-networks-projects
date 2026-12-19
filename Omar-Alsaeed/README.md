@@ -5,7 +5,7 @@ Omar Abdallah Mohammad Alsaeed · Wireless Networks · An-Najah National Univers
 ## Submission
 
 - [Five-page paper](../Omar%20Abdallah%20Mohammad%20Alsaeed.pdf) and [LaTeX sources](sources/Overleaf.zip)
-- [11-slide presentation](../Presentation.pptx) with timed Palestinian Arabic notes
+- [11-slide presentation](../Presentation.pptx)
 - [Offline camera demonstration](Two-Hop-Cameras.html) with results from matched simulations
 - [Complete reproduction archive](../Adaptive-UDP-Rate-Control.zip) with the controller, original measurements, simulation code, results and checksums
 
@@ -29,4 +29,4 @@ python -B verify_two.py data/replay
 python -B two_report.py --data data/replay --output replay.html
 ```
 
-Choose a fresh output directory for each run. These steps use archived link curves and require no new field measurements. The [project repository](https://github.com/0m-ar/wireless-networks-projects/tree/11c981b935d7a789e27923a58128107fdc667183) also provides browsable code and an extended presentation. The generator in sources/Presentation-source.zip documents the earlier deck. Use Presentation.pptx for the current defense.
+Choose a fresh output directory for each run. These steps use archived link curves and require no new field measurements.
