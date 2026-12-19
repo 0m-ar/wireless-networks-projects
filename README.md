@@ -1,19 +1,23 @@
-# Wireless Networks Projects
+# Adaptive UDP Rate Control over Wireless Mesh Backhaul
 
-**Student:** Abdalrheem Hasan Mohammad Salah · **Supervisor:** Dr. Jehad M. Hamamreh (WISLAB)
-**Computer Science Department, An-Najah National University**
+Omar Abdallah Mohammad Alsaeed · Wireless Networks · An-Najah National University
 
-| Project | What it does | Folder |
-|---|---|---|
-| **Sionna-in-the-Loop Edge Computing** | Adds a ray-traced 5G physical layer (NVIDIA Sionna 2.2.0) to EdgeCloudSim and proposes the `PHY_AWARE` offloading policy. Two digital twins: a city centre and the An-Najah New Campus. | [`Sionna-PHY-Aware-MEC/`](Sionna-PHY-Aware-MEC/) |
+A Python controller adjusts the UDP sending rate between iperf3 sessions, using the loss and goodput that the receiver reports. The project tests it on a home mesh and in matched simulations.
 
-The earlier `HYBRID_BASED` policy that `PHY_AWARE` extends is included as policy 4 of
-[`SampleEdgeOrchestrator.java`](Sionna-PHY-Aware-MEC/edgecloudsim/SampleEdgeOrchestrator.java).
+## Files
 
-* IEEE-style report (PDF): [`Sionna-PHY-Aware-MEC/report/Sionna_PHY_Aware_MEC_Report.pdf`](Sionna-PHY-Aware-MEC/report/Sionna_PHY_Aware_MEC_Report.pdf)
-* Colab notebook (Run all): [`Sionna-PHY-Aware-MEC/sionna/Sionna_MEC_Colab.ipynb`](Sionna-PHY-Aware-MEC/sionna/Sionna_MEC_Colab.ipynb)
-* What changed in the November 2026 review: [`CHANGES.md`](CHANGES.md)
+| | |
+|---|---|
+| Paper | [PDF](Omar%20Abdallah%20Mohammad%20Alsaeed.pdf), [LaTeX sources](Omar-Alsaeed/sources/Overleaf.zip) |
+| Presentation | [11 slides](Presentation.pptx) |
+| Camera demonstration | [Two-Hop-Cameras.html](Omar-Alsaeed/Two-Hop-Cameras.html). Download it and open it in a browser |
+| Code, measurements and results | [Adaptive-UDP-Rate-Control.zip](Adaptive-UDP-Rate-Control.zip) |
+| Guide and reproduction steps | [Omar-Alsaeed/README.md](Omar-Alsaeed/README.md) |
 
-## License
-GPL-3.0 (see [`LICENSE`](LICENSE)), the license of EdgeCloudSim, which the Java classes extend.
-Map data © OpenStreetMap contributors (ODbL).
+## Main findings
+
+- Fixed pacing delivered more data in both eligible home mesh pairs. In one pair, the adaptive rate reduced packet loss from 15.13% to 0.25%.
+- In 100 matched simulations with a new 50 Mbps load and four missing receiver reports, temporary backoff reduced median paired loss by 6.55 percentage points, at a goodput cost of 0.44 Mbps.
+- The two-hop camera study uses synthetic traffic and a simplified airtime model. It does not measure video quality.
+
+This repository is a fork of the [course repository](https://github.com/AuthorGate/wireless-networks-projects). The branch here shows only this project.
