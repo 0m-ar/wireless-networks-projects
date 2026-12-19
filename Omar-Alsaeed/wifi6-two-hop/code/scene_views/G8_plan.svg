@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 378" width="560" height="378" font-family="sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="#fff"/><rect x="30" y="30" width="500.0" height="300.0" fill="none" stroke="#ccc"/>
+<line x1="30.0" y1="330.0" x2="530.0" y2="330.0" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="30.0" y1="30.0" x2="530.0" y2="30.0" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="30.0" y1="30.0" x2="30.0" y2="330.0" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="530.0" y1="30.0" x2="530.0" y2="330.0" stroke="#4d4d4d" stroke-width="2"/>
+<rect x="163.3" y="146.7" width="100.0" height="66.7" fill="#4d4d4d" fill-opacity="0.15" stroke="#4d4d4d"/>
+<rect x="163.3" y="146.7" width="100.0" height="66.7" fill="#4d4d4d" fill-opacity="0.15" stroke="#4d4d4d"/>
+<line x1="163.3" y1="213.3" x2="263.3" y2="213.3" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="163.3" y1="146.7" x2="263.3" y2="146.7" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="163.3" y1="146.7" x2="163.3" y2="213.3" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="263.3" y1="146.7" x2="263.3" y2="213.3" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="296.7" y1="130.0" x2="363.3" y2="130.0" stroke="#2a9d8f" stroke-width="2"/>
+<line x1="296.7" y1="63.3" x2="363.3" y2="63.3" stroke="#2a9d8f" stroke-width="2"/>
+<line x1="296.7" y1="63.3" x2="296.7" y2="130.0" stroke="#2a9d8f" stroke-width="2"/>
+<line x1="363.3" y1="63.3" x2="363.3" y2="130.0" stroke="#2a9d8f" stroke-width="2"/>
+<line x1="113.3" y1="196.7" x2="113.3" y2="263.3" stroke="#9a9a9a" stroke-width="2"/>
+<line x1="113.3" y1="146.7" x2="113.3" y2="196.7" stroke="#9a9a9a" stroke-width="2"/>
+<line x1="430.0" y1="121.7" x2="430.0" y2="130.0" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="430.0" y1="105.0" x2="430.0" y2="121.7" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="430.0" y1="30.0" x2="430.0" y2="105.0" stroke="#4d4d4d" stroke-width="2"/>
+<line x1="430.0" y1="130.0" x2="530.0" y2="130.0" stroke="#4d4d4d" stroke-width="2"/>
+<rect x="446.7" y="280.0" width="66.7" height="16.7" fill="#8b6b3a" fill-opacity="0.15" stroke="#8b6b3a"/>
+<rect x="446.7" y="280.0" width="66.7" height="16.7" fill="#8b6b3a" fill-opacity="0.15" stroke="#8b6b3a"/>
+<line x1="446.7" y1="296.7" x2="513.3" y2="296.7" stroke="#8b6b3a" stroke-width="2"/>
+<line x1="446.7" y1="280.0" x2="513.3" y2="280.0" stroke="#8b6b3a" stroke-width="2"/>
+<line x1="446.7" y1="280.0" x2="446.7" y2="296.7" stroke="#8b6b3a" stroke-width="2"/>
+<line x1="513.3" y1="280.0" x2="513.3" y2="296.7" stroke="#8b6b3a" stroke-width="2"/>
+<rect x="288.3" y="188.3" width="16.7" height="75.0" fill="#d62728" fill-opacity="0.35" stroke="#d62728"/>
+<rect x="288.3" y="188.3" width="16.7" height="75.0" fill="#d62728" fill-opacity="0.35" stroke="#d62728"/>
+<line x1="288.3" y1="263.3" x2="305.0" y2="263.3" stroke="#d62728" stroke-width="3" stroke-dasharray="4 2"/>
+<line x1="288.3" y1="188.3" x2="305.0" y2="188.3" stroke="#d62728" stroke-width="3" stroke-dasharray="4 2"/>
+<line x1="288.3" y1="188.3" x2="288.3" y2="263.3" stroke="#d62728" stroke-width="3" stroke-dasharray="4 2"/>
+<line x1="305.0" y1="188.3" x2="305.0" y2="263.3" stroke="#d62728" stroke-width="3" stroke-dasharray="4 2"/>
+<circle cx="63.3" cy="180.0" r="5" fill="#111" stroke="#fff"/><text x="70.3" y="174.0" fill="#111" font-weight="bold">S</text>
+<circle cx="213.3" cy="280.0" r="5" fill="#111" stroke="#fff"/><text x="220.3" y="274.0" fill="#111" font-weight="bold">R</text>
+<circle cx="396.7" cy="180.0" r="5" fill="#111" stroke="#fff"/><text x="403.7" y="174.0" fill="#111" font-weight="bold">D</text>
+<circle cx="330.0" cy="271.7" r="5" fill="#e67e22" stroke="#fff"/><text x="337.0" y="265.7" fill="#e67e22" font-weight="bold">X</text>
+<circle cx="363.3" cy="288.3" r="5" fill="#e67e22" stroke="#fff"/><text x="370.3" y="282.3" fill="#e67e22" font-weight="bold">Y</text>
+<circle cx="471.7" cy="105.0" r="5" fill="#e67e22" stroke="#fff"/><text x="478.7" y="99.0" fill="#e67e22" font-weight="bold">H</text>
+<circle cx="505.0" cy="80.0" r="5" fill="#e67e22" stroke="#fff"/><text x="512.0" y="74.0" fill="#e67e22" font-weight="bold">Z</text>
+<text x="30" y="372" fill="#444">x horizontal, y vertical (m). Red dashed: added in the impaired state. Orange: competing nodes (X,Y visible; H,Z hidden-terminal position).</text></svg>

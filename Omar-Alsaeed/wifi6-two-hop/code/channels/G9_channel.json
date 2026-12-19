@@ -1,0 +1,845 @@
+{
+  "scene": "G9",
+  "title": "Long corridor with concrete partitions",
+  "size_xyz_m": [
+    40,
+    3,
+    2.8
+  ],
+  "impaired_state_interpretation": "Steel fire door (metal, 0.05 m) closes the doorway of the second concrete partition; open in the reference state.",
+  "nodes": {
+    "S": {
+      "role": "source",
+      "position_m": [
+        5.0,
+        1.5,
+        1.5
+      ]
+    },
+    "R": {
+      "role": "relay",
+      "position_m": [
+        17.0,
+        1.5,
+        1.5
+      ]
+    },
+    "D": {
+      "role": "destination",
+      "position_m": [
+        30.0,
+        1.5,
+        1.5
+      ]
+    },
+    "X": {
+      "role": "competing sender (visible position)",
+      "position_m": [
+        21.0,
+        1.0,
+        1.5
+      ]
+    },
+    "Y": {
+      "role": "competing receiver (visible position)",
+      "position_m": [
+        19.0,
+        2.0,
+        1.5
+      ]
+    },
+    "H": {
+      "role": "competing sender (hidden-terminal position)",
+      "position_m": [
+        34.0,
+        0.8,
+        1.5
+      ]
+    },
+    "Z": {
+      "role": "competing receiver (hidden-terminal position)",
+      "position_m": [
+        37.0,
+        2.0,
+        1.5
+      ]
+    }
+  },
+  "reference_objects": [
+    {
+      "name": "floor1",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          3.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0,
+          0.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "ceil2",
+      "points": [
+        [
+          0.0,
+          0.0,
+          2.8
+        ],
+        [
+          40.0,
+          0.0,
+          2.8
+        ],
+        [
+          40.0,
+          3.0,
+          2.8
+        ],
+        [
+          0.0,
+          3.0,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "ext3",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          0.0,
+          2.8
+        ],
+        [
+          0.0,
+          0.0,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "ext4",
+      "points": [
+        [
+          0.0,
+          3.0,
+          0.0
+        ],
+        [
+          40.0,
+          3.0,
+          0.0
+        ],
+        [
+          40.0,
+          3.0,
+          2.8
+        ],
+        [
+          0.0,
+          3.0,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "ext5",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0,
+          2.8
+        ],
+        [
+          0.0,
+          0.0,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "ext6",
+      "points": [
+        [
+          40.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          3.0,
+          0.0
+        ],
+        [
+          40.0,
+          3.0,
+          2.8
+        ],
+        [
+          40.0,
+          0.0,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "part7",
+      "points": [
+        [
+          12.0,
+          0.0,
+          0.0
+        ],
+        [
+          12.0,
+          2.2,
+          0.0
+        ],
+        [
+          12.0,
+          2.2,
+          2.8
+        ],
+        [
+          12.0,
+          0.0,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "part8",
+      "points": [
+        [
+          12.0,
+          2.2,
+          2.1
+        ],
+        [
+          12.0,
+          3.0,
+          2.1
+        ],
+        [
+          12.0,
+          3.0,
+          2.8
+        ],
+        [
+          12.0,
+          2.2,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "part9",
+      "points": [
+        [
+          24.0,
+          0.0,
+          2.1
+        ],
+        [
+          24.0,
+          0.8,
+          2.1
+        ],
+        [
+          24.0,
+          0.8,
+          2.8
+        ],
+        [
+          24.0,
+          0.0,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "part10",
+      "points": [
+        [
+          24.0,
+          0.8,
+          0.0
+        ],
+        [
+          24.0,
+          3.0,
+          0.0
+        ],
+        [
+          24.0,
+          3.0,
+          2.8
+        ],
+        [
+          24.0,
+          0.8,
+          2.8
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    }
+  ],
+  "impaired_added_objects": [
+    {
+      "name": "fire1",
+      "points": [
+        [
+          24.0,
+          0.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.8,
+          0.0
+        ],
+        [
+          24.0,
+          0.8,
+          2.1
+        ],
+        [
+          24.0,
+          0.0,
+          2.1
+        ]
+      ],
+      "material": "metal",
+      "thickness_m": 0.05
+    }
+  ],
+  "losses": {
+    "reference": {
+      "SR": {
+        "loss_db": 69.9461,
+        "forward_db": 69.9452864986832,
+        "reverse_db": 69.94687865585944,
+        "asymmetry_db": 0.0015921571762333997,
+        "paths_fwd": 209,
+        "paths_rev": 212,
+        "seed43_loss_db": 69.9463,
+        "seed_diff_db": 0.00019999999999242846
+      },
+      "SD": {
+        "loss_db": 77.2298,
+        "forward_db": 77.23004954089038,
+        "reverse_db": 77.22964595637679,
+        "asymmetry_db": 0.00040358451359168157,
+        "paths_fwd": 85,
+        "paths_rev": 75,
+        "seed43_loss_db": 77.2294,
+        "seed_diff_db": 0.00039999999999906777
+      },
+      "SX": {
+        "loss_db": 70.933,
+        "forward_db": 70.90387959940266,
+        "reverse_db": 70.96240786822474,
+        "asymmetry_db": 0.05852826882208717,
+        "paths_fwd": 256,
+        "paths_rev": 267,
+        "seed43_loss_db": 70.933,
+        "seed_diff_db": 0.0
+      },
+      "SY": {
+        "loss_db": 69.9068,
+        "forward_db": 69.90667823209317,
+        "reverse_db": 69.90693828307167,
+        "asymmetry_db": 0.0002600509784969063,
+        "paths_fwd": 212,
+        "paths_rev": 214,
+        "seed43_loss_db": 69.9069,
+        "seed_diff_db": 9.99999999891088e-05
+      },
+      "SH": {
+        "loss_db": 87.9948,
+        "forward_db": 87.99704083524381,
+        "reverse_db": 87.9925862236267,
+        "asymmetry_db": 0.004454611617106252,
+        "paths_fwd": 89,
+        "paths_rev": 94,
+        "seed43_loss_db": 87.9989,
+        "seed_diff_db": 0.004100000000008208
+      },
+      "SZ": {
+        "loss_db": 76.7789,
+        "forward_db": 76.77843676625315,
+        "reverse_db": 76.77937524840284,
+        "asymmetry_db": 0.0009384821496922768,
+        "paths_fwd": 81,
+        "paths_rev": 84,
+        "seed43_loss_db": 76.7798,
+        "seed_diff_db": 0.0009000000000014552
+      },
+      "RD": {
+        "loss_db": 70.4017,
+        "forward_db": 70.40173255767834,
+        "reverse_db": 70.40167738391388,
+        "asymmetry_db": 5.517376446562139e-05,
+        "paths_fwd": 212,
+        "paths_rev": 217,
+        "seed43_loss_db": 70.4017,
+        "seed_diff_db": 0.0
+      },
+      "RX": {
+        "loss_db": 56.8135,
+        "forward_db": 56.810765535579876,
+        "reverse_db": 56.81628889253319,
+        "asymmetry_db": 0.00552335695331152,
+        "paths_fwd": 351,
+        "paths_rev": 349,
+        "seed43_loss_db": 56.8135,
+        "seed_diff_db": 0.0
+      },
+      "RY": {
+        "loss_db": 52.0418,
+        "forward_db": 52.0417772898969,
+        "reverse_db": 52.04175864399919,
+        "asymmetry_db": 1.864589771116698e-05,
+        "paths_fwd": 343,
+        "paths_rev": 345,
+        "seed43_loss_db": 52.0418,
+        "seed_diff_db": 0.0
+      },
+      "RH": {
+        "loss_db": 71.0137,
+        "forward_db": 70.97970758734373,
+        "reverse_db": 71.047863518944,
+        "asymmetry_db": 0.06815593160027333,
+        "paths_fwd": 271,
+        "paths_rev": 269,
+        "seed43_loss_db": 71.0121,
+        "seed_diff_db": 0.001599999999996271
+      },
+      "RZ": {
+        "loss_db": 70.9241,
+        "forward_db": 70.92418533064019,
+        "reverse_db": 70.92400361558302,
+        "asymmetry_db": 0.00018171505716679803,
+        "paths_fwd": 274,
+        "paths_rev": 272,
+        "seed43_loss_db": 70.9241,
+        "seed_diff_db": 0.0
+      },
+      "DX": {
+        "loss_db": 67.8857,
+        "forward_db": 67.90169031750528,
+        "reverse_db": 67.86986299525891,
+        "asymmetry_db": 0.03182732224637164,
+        "paths_fwd": 270,
+        "paths_rev": 273,
+        "seed43_loss_db": 67.8685,
+        "seed_diff_db": 0.017200000000002547
+      },
+      "DY": {
+        "loss_db": 69.7428,
+        "forward_db": 69.7614500496019,
+        "reverse_db": 69.72416409202023,
+        "asymmetry_db": 0.0372859575816733,
+        "paths_fwd": 259,
+        "paths_rev": 266,
+        "seed43_loss_db": 69.7426,
+        "seed_diff_db": 0.0002000000000066393
+      },
+      "DH": {
+        "loss_db": 56.8395,
+        "forward_db": 56.83822109905591,
+        "reverse_db": 56.84085198728938,
+        "asymmetry_db": 0.002630888233476014,
+        "paths_fwd": 366,
+        "paths_rev": 367,
+        "seed43_loss_db": 56.8395,
+        "seed_diff_db": 0.0
+      },
+      "DZ": {
+        "loss_db": 60.2869,
+        "forward_db": 60.28676471926596,
+        "reverse_db": 60.28695196359999,
+        "asymmetry_db": 0.00018724433402894647,
+        "paths_fwd": 365,
+        "paths_rev": 361,
+        "seed43_loss_db": 60.2869,
+        "seed_diff_db": 0.0
+      },
+      "XY": {
+        "loss_db": 52.6479,
+        "forward_db": 52.648376043971545,
+        "reverse_db": 52.6474461875691,
+        "asymmetry_db": 0.0009298564024433631,
+        "paths_fwd": 359,
+        "paths_rev": 361,
+        "seed43_loss_db": 52.6479,
+        "seed_diff_db": 0.0
+      },
+      "XH": {
+        "loss_db": 68.0041,
+        "forward_db": 67.92160918152379,
+        "reverse_db": 68.08821469363727,
+        "asymmetry_db": 0.16660551211347752,
+        "paths_fwd": 272,
+        "paths_rev": 274,
+        "seed43_loss_db": 68.0041,
+        "seed_diff_db": 0.0
+      },
+      "XZ": {
+        "loss_db": 68.9733,
+        "forward_db": 68.97216316575998,
+        "reverse_db": 68.97445364097798,
+        "asymmetry_db": 0.0022904752180039623,
+        "paths_fwd": 278,
+        "paths_rev": 271,
+        "seed43_loss_db": 68.9733,
+        "seed_diff_db": 0.0
+      },
+      "YH": {
+        "loss_db": 75.48,
+        "forward_db": 75.39677254433693,
+        "reverse_db": 75.56476939757088,
+        "asymmetry_db": 0.16799685323395863,
+        "paths_fwd": 276,
+        "paths_rev": 261,
+        "seed43_loss_db": 75.4802,
+        "seed_diff_db": 0.00019999999999242846
+      },
+      "YZ": {
+        "loss_db": 74.6968,
+        "forward_db": 74.69665861132113,
+        "reverse_db": 74.69692706899019,
+        "asymmetry_db": 0.0002684576690654694,
+        "paths_fwd": 209,
+        "paths_rev": 201,
+        "seed43_loss_db": 74.6968,
+        "seed_diff_db": 0.0
+      },
+      "HZ": {
+        "loss_db": 55.2634,
+        "forward_db": 55.26338950250987,
+        "reverse_db": 55.26331319145374,
+        "asymmetry_db": 7.631105612659894e-05,
+        "paths_fwd": 373,
+        "paths_rev": 365,
+        "seed43_loss_db": 55.2634,
+        "seed_diff_db": 0.0
+      }
+    },
+    "impaired": {
+      "SR": {
+        "loss_db": 69.2639,
+        "forward_db": 69.2630652907392,
+        "reverse_db": 69.26467370688643,
+        "asymmetry_db": 0.001608416147220737,
+        "paths_fwd": 231,
+        "paths_rev": 230,
+        "seed43_loss_db": 69.2639,
+        "seed_diff_db": 0.0
+      },
+      "SD": {
+        "loss_db": 100.3459,
+        "forward_db": 100.36118478661626,
+        "reverse_db": 100.33069502659954,
+        "asymmetry_db": 0.03048976001672088,
+        "paths_fwd": 40,
+        "paths_rev": 33,
+        "seed43_loss_db": 100.2884,
+        "seed_diff_db": 0.05750000000000455
+      },
+      "SX": {
+        "loss_db": 69.91,
+        "forward_db": 69.88675834637094,
+        "reverse_db": 69.93343104826751,
+        "asymmetry_db": 0.04667270189656847,
+        "paths_fwd": 291,
+        "paths_rev": 297,
+        "seed43_loss_db": 69.9099,
+        "seed_diff_db": 0.00010000000000331966
+      },
+      "SY": {
+        "loss_db": 69.2412,
+        "forward_db": 69.2410328877996,
+        "reverse_db": 69.24127671357755,
+        "asymmetry_db": 0.00024382577794312965,
+        "paths_fwd": 230,
+        "paths_rev": 233,
+        "seed43_loss_db": 69.2411,
+        "seed_diff_db": 0.00010000000000331966
+      },
+      "SH": {
+        "loss_db": 98.5279,
+        "forward_db": 98.55344461589357,
+        "reverse_db": 98.50251290184411,
+        "asymmetry_db": 0.05093171404945451,
+        "paths_fwd": 44,
+        "paths_rev": 42,
+        "seed43_loss_db": 98.5143,
+        "seed_diff_db": 0.013599999999996726
+      },
+      "SZ": {
+        "loss_db": 104.6794,
+        "forward_db": 104.45212027572877,
+        "reverse_db": 104.91913688237864,
+        "asymmetry_db": 0.4670166066498638,
+        "paths_fwd": 34,
+        "paths_rev": 30,
+        "seed43_loss_db": 105.3471,
+        "seed_diff_db": 0.6676999999999964
+      },
+      "RD": {
+        "loss_db": 90.4509,
+        "forward_db": 90.44978013632485,
+        "reverse_db": 90.45208724133883,
+        "asymmetry_db": 0.002307105013983346,
+        "paths_fwd": 166,
+        "paths_rev": 168,
+        "seed43_loss_db": 90.4539,
+        "seed_diff_db": 0.0030000000000001137
+      },
+      "RX": {
+        "loss_db": 56.473,
+        "forward_db": 56.47190721107598,
+        "reverse_db": 56.47412090346833,
+        "asymmetry_db": 0.002213692392352584,
+        "paths_fwd": 364,
+        "paths_rev": 364,
+        "seed43_loss_db": 56.473,
+        "seed_diff_db": 0.0
+      },
+      "RY": {
+        "loss_db": 51.9622,
+        "forward_db": 51.96219061887989,
+        "reverse_db": 51.96214190297571,
+        "asymmetry_db": 4.871590417820926e-05,
+        "paths_fwd": 368,
+        "paths_rev": 371,
+        "seed43_loss_db": 51.9622,
+        "seed_diff_db": 0.0
+      },
+      "RH": {
+        "loss_db": 90.9783,
+        "forward_db": 91.00191777027563,
+        "reverse_db": 90.95476401995066,
+        "asymmetry_db": 0.04715375032496638,
+        "paths_fwd": 200,
+        "paths_rev": 206,
+        "seed43_loss_db": 90.9852,
+        "seed_diff_db": 0.0069000000000016826
+      },
+      "RZ": {
+        "loss_db": 91.7419,
+        "forward_db": 91.72822981998823,
+        "reverse_db": 91.75561840864222,
+        "asymmetry_db": 0.02738858865399152,
+        "paths_fwd": 208,
+        "paths_rev": 207,
+        "seed43_loss_db": 91.7432,
+        "seed_diff_db": 0.001300000000000523
+      },
+      "DX": {
+        "loss_db": 88.5891,
+        "forward_db": 88.58691207273003,
+        "reverse_db": 88.59131543329633,
+        "asymmetry_db": 0.004403360566300307,
+        "paths_fwd": 209,
+        "paths_rev": 215,
+        "seed43_loss_db": 88.5855,
+        "seed_diff_db": 0.0036000000000058208
+      },
+      "DY": {
+        "loss_db": 89.2628,
+        "forward_db": 89.26559119413271,
+        "reverse_db": 89.26001886127492,
+        "asymmetry_db": 0.005572332857795459,
+        "paths_fwd": 204,
+        "paths_rev": 210,
+        "seed43_loss_db": 89.2514,
+        "seed_diff_db": 0.011399999999994748
+      },
+      "DH": {
+        "loss_db": 56.6707,
+        "forward_db": 56.67071709091367,
+        "reverse_db": 56.670734983029625,
+        "asymmetry_db": 1.7892115955930876e-05,
+        "paths_fwd": 376,
+        "paths_rev": 376,
+        "seed43_loss_db": 56.6707,
+        "seed_diff_db": 0.0
+      },
+      "DZ": {
+        "loss_db": 59.9184,
+        "forward_db": 59.91838839842056,
+        "reverse_db": 59.91843830675282,
+        "asymmetry_db": 4.990833225804181e-05,
+        "paths_fwd": 375,
+        "paths_rev": 375,
+        "seed43_loss_db": 59.9184,
+        "seed_diff_db": 0.0
+      },
+      "XY": {
+        "loss_db": 52.5187,
+        "forward_db": 52.5186209820599,
+        "reverse_db": 52.51869117172547,
+        "asymmetry_db": 7.018966557126305e-05,
+        "paths_fwd": 379,
+        "paths_rev": 384,
+        "seed43_loss_db": 52.5187,
+        "seed_diff_db": 0.0
+      },
+      "XH": {
+        "loss_db": 90.6389,
+        "forward_db": 90.78900392355081,
+        "reverse_db": 90.49379962222145,
+        "asymmetry_db": 0.29520430132936326,
+        "paths_fwd": 193,
+        "paths_rev": 201,
+        "seed43_loss_db": 90.6454,
+        "seed_diff_db": 0.006499999999988404
+      },
+      "XZ": {
+        "loss_db": 91.3038,
+        "forward_db": 91.29860120422022,
+        "reverse_db": 91.3089828510652,
+        "asymmetry_db": 0.010381646844976444,
+        "paths_fwd": 213,
+        "paths_rev": 204,
+        "seed43_loss_db": 91.2994,
+        "seed_diff_db": 0.0043999999999897454
+      },
+      "YH": {
+        "loss_db": 89.782,
+        "forward_db": 89.78397761856965,
+        "reverse_db": 89.78009497328101,
+        "asymmetry_db": 0.003882645288641129,
+        "paths_fwd": 219,
+        "paths_rev": 206,
+        "seed43_loss_db": 89.7968,
+        "seed_diff_db": 0.01480000000000814
+      },
+      "YZ": {
+        "loss_db": 91.3822,
+        "forward_db": 91.37096689906903,
+        "reverse_db": 91.39355176996231,
+        "asymmetry_db": 0.022584870893282982,
+        "paths_fwd": 158,
+        "paths_rev": 154,
+        "seed43_loss_db": 91.3814,
+        "seed_diff_db": 0.0007999999999981355
+      },
+      "HZ": {
+        "loss_db": 55.1917,
+        "forward_db": 55.19153780999783,
+        "reverse_db": 55.19195522657214,
+        "asymmetry_db": 0.00041741657430804935,
+        "paths_fwd": 379,
+        "paths_rev": 378,
+        "seed43_loss_db": 55.1917,
+        "seed_diff_db": 0.0
+      }
+    }
+  },
+  "ns3_visible": {
+    "lossSR": 69.9461,
+    "lossRD": 70.4017,
+    "lossSD": 77.2298,
+    "lossSX": 70.933,
+    "lossSY": 69.9068,
+    "lossRX": 56.8135,
+    "lossRY": 52.0418,
+    "lossDX": 67.8857,
+    "lossDY": 69.7428,
+    "lossXY": 52.6479,
+    "wallLoss": 90.4509,
+    "accessDist": 12.0,
+    "backhaulDist": 13.0
+  },
+  "ns3_hidden_overrides": {
+    "lossSX": 87.9948,
+    "lossSY": 76.7789,
+    "lossRX": 71.0137,
+    "lossRY": 70.9241,
+    "lossDX": 56.8395,
+    "lossDY": 60.2869,
+    "lossXY": 55.2634
+  },
+  "physical_attenuation_db": 20.0492,
+  "max_other_pair_change_db": {
+    "SR": -0.682,
+    "SD": 23.116,
+    "SX": -1.023,
+    "SY": -0.666,
+    "SH": 10.533,
+    "SZ": 27.901,
+    "RH": 19.965,
+    "RZ": 20.818,
+    "DX": 20.703,
+    "DY": 19.52,
+    "XH": 22.635,
+    "XZ": 22.331,
+    "YH": 14.302,
+    "YZ": 16.685
+  },
+  "max_seed_diff_db": 0.6676999999999964,
+  "max_asymmetry_db": 0.4670166066498638,
+  "assumptions": [
+    "Competing sender/receiver positions and traffic loads are assumed, fixed before ray tracing.",
+    "Only the relay-destination link changes at the event in ns-3; the blocker also changes other pairs (listed above) but those stay at reference values.",
+    "Pair loss is the incoherent sum of path powers (flat over 40 MHz); no small-scale fading.",
+    "No-path pairs are reported as 140 dB."
+  ],
+  "source_sha256": "95aa5a03757e2c72bf08b7d190d162f822d883af44fcef4a124ae00d0781ac8b"
+}

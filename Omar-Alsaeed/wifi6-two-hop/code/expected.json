@@ -1,0 +1,35 @@
+{
+ "libraries": {
+  "libns3.46.1-antenna-optimized.so": "f451b98e11a6e4b3e7607157795bf2cb7db11508aecad60ca74ae8ad51c916ab",
+  "libns3.46.1-bridge-optimized.so": "adaf1a37a0a9590eaa958e4ecaa4bcf2114b22d4f18f4cae7bf1ef140fe2b0dc",
+  "libns3.46.1-buildings-optimized.so": "5c8ea4faedd43d099deb2fac50f3fa31b6ca1608583d65a562fffb62a433fa7f",
+  "libns3.46.1-core-optimized.so": "6926e2044fe27d69def41aa4780b59128b3678040bb67af5d9556ab9e0219549",
+  "libns3.46.1-energy-optimized.so": "cffd7a6ef22f390f9af1ac6afd7712f2687f685959a7f3063d49230c9e42c0f6",
+  "libns3.46.1-internet-optimized.so": "ab32ce183e37370f0dc33f37048b7da0b4582fe7c83b239d5e0fbaad907f7f29",
+  "libns3.46.1-mobility-optimized.so": "33d4d3f3d63318238ab6cf3057cc7b5789a326d9443332f7e2c7be4b8131f2b1",
+  "libns3.46.1-network-optimized.so": "c6d8c6d927b716e4772767baf6072ff8642b6e626377a415e5b2c520e12d44ad",
+  "libns3.46.1-propagation-optimized.so": "b0bd77fe0ab23d2ed92fc8673ef36f91633081602378a2621afc980d0241640b",
+  "libns3.46.1-spectrum-optimized.so": "06cc3c530d26ec44ad23f74263750aaa56af8975e0db6ae5fee2ebf6e8652a53",
+  "libns3.46.1-stats-optimized.so": "a1dddeef9e21d5df4f88f3c1fd3347acd7364b73d3050ad2bf631738dcf4f7e3",
+  "libns3.46.1-traffic-control-optimized.so": "7481ba262345e63e3472918485d8bfe904acc79a3d91a33a8a56f68e415e27ec",
+  "libns3.46.1-wifi-optimized.so": "5d4ce2012e4210d9c9a5bd6de791fa28fbede8a1898302ecf51b34a4d74efedb"
+ },
+ "pgo": "90afc3fae1d865e194c15c414cb663f7a6718355c58cb023ad9b95b83ed23ad5",
+ "cutoffs": {
+  "air": 2.7064719999999998,
+  "nack": 0.22566927429768033,
+  "ratio": 19.476620148703955,
+  "timeout": 20.619566294376455
+ },
+ "alarm": 1.4032578298773737,
+ "v12_files": {
+  "decision.hpp": "67bdbc5e1a9766084ca20dbf17443f5c4a270a794f34261e858e580325085c29",
+  "v11.hpp": "1446ca2e1e1df4c483fe5538f3c28fbd2e1ae5b7de566db7be46e4490285a346",
+  "v9_core.hpp": "aaa72a3e84bb110c23e06b82978c55708002e7fd7ea4c72b3fa900464ee489bc",
+  "v12-backhaul.cc": "c0b1096d072f5132c60a56caff9c92fa7991df12d4c5cc15019ae692189d210f",
+  "controller.py": "6ce28c2b09430592af913f5d1acdb48c54d9d0b2fd81d0776df6d833a627895b",
+  "test.cc": "6739b15bdfafbe892f926eaeffed00a3c817ab5043ea1e874b30f6f3bf3b8988",
+  "C.json": "82030f8820df391ed7f4332da657349417c19978eed9b9e9b2d1a282ae13af1f"
+ },
+ "v12_binary_sha256": "1de46ebcc0fcc922496b7145e2db0ba402c80ce10daaf4572665bff4b443744b"
+}

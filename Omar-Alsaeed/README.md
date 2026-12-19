@@ -1,32 +1,59 @@
-# Adaptive UDP Rate Control over Wireless Mesh Backhaul Paths Using iperf3
+# Timely UDP Delivery and Recovery in Simulated Two-Hop Wi-Fi 6 Networks
 
 Omar Abdallah Mohammad Alsaeed · Wireless Networks · An-Najah National University
 
-## Submission
+**Question.** When a two-hop wireless backhaul slows down, should a UDP sender find the cause before it reduces its rate? And what does the reduction cost after the path recovers?
 
-- [Five-page paper](../Omar%20Abdallah%20Mohammad%20Alsaeed.pdf) and [LaTeX sources](sources/Overleaf.zip)
-- [11-slide presentation](../Presentation.pptx)
-- [Offline camera demonstration](Two-Hop-Cameras.html) with results from matched simulations
-- [Complete reproduction archive](../Adaptive-UDP-Rate-Control.zip) with the controller, original measurements, simulation code, results and checksums
+## Start here
 
-## Demonstration
+| | |
+|---|---|
+| Paper | [PDF](../Omar%20Abdallah%20Mohammad%20Alsaeed.pdf), [LaTeX source and full supplement](wifi6-two-hop/paper/Overleaf.zip) |
+| Presentation | [wifi6-two-hop/presentation](wifi6-two-hop/presentation). Download the folder and open `index.html`. It runs offline in a browser |
+| Simulator and controller code | [wifi6-two-hop/code](wifi6-two-hop/code) |
+| Result tables | [wifi6-two-hop/data](wifi6-two-hop/data) |
 
-Download the HTML file and open it locally. Choose 16 cameras, Fixed pacing, backhaul-only calibration and the middle 48 seconds. Increase competing traffic from 0 to 100 Mbps. Median delivery on the shared 5 GHz channel falls from 79.64 to 47.19 Mbps. Separate 2.4 GHz access stays at 47.59 Mbps in this model.
+## Main findings
 
-The demo replays stored results. Sionna RT and PHY estimate link service. Python models contention, airtime and queue overflow. The experiment represents synthetic camera traffic and does not measure decoded video quality.
+All results come from ns-3.46.1 simulations. The five indoor scenes use channels computed with Sionna RT.
 
-## Reproduction
+1. **A correct diagnosis did not give the best action.** In a known setup, a relay report raised the balanced recall of the cause from 0.775 to 1.000. Acting on it still delivered less data on time than reducing the rate at every alarm.
+2. **Repeated control helped during the fault, in every configuration.** Track had a higher mean than the one-time cut D100 in 10 of 10 scene and radio configurations: 2.13 to 4.26 Mbit/s with HE MCS 5, and 0.13 to 1.07 Mbit/s with Minstrel-HT.
+3. **Slow recovery removed the gain in 4 of 10.** In scene G7, 77 Mbit gained during the fault became a net loss of 43 Mbit over the whole run.
 
-Extract the main ZIP and start with its README.md. The nested original-study.zip includes the original controller and two eligible home trial pairs. The additional archives cover load timing, feedback ablation, continuous camera traffic and the two-hop comparison. Each includes its own run instructions.
+"On time" means within 100 ms. A fault lasts 36 s and a run lasts 96 s.
 
-For the two-hop replay, extract Two-Hop-Reproduction.zip in a separate directory and run these commands from that directory with Python 3.12 and NumPy 2.5.5 in PowerShell.
+**When does Track pay off?** A later estimate from the same tables, for a busy relay at MCS 5: the fault must last about 43 to 46 s in four of five scenes, and about 25 s in the fifth. This extends a 36 s fault by calculation. No longer fault was simulated, and the earlier study V12 gives 34 to 35 s in its own scenes.
 
-```powershell
-$env:PYTHONPATH = 'src'
-python -B verify_two.py
-python -B two_hop.py --out data/replay
-python -B verify_two.py data/replay
-python -B two_report.py --data data/replay --output replay.html
-```
+## Reproduce
 
-Choose a fresh output directory for each run. These steps use archived link curves and require no new field measurements.
+Python 3.10 or newer, standard library only.
+
+Break-even estimate, a few seconds:
+
+    cd wifi6-two-hop/analysis
+    python -X utf8 breakeven.py
+
+Numbers printed in the paper, after extracting `wifi6-two-hop/paper/Overleaf.zip`:
+
+    python -B supplement/check_manuscript.py
+    python -B supplement/v13/verify.py
+
+`wifi6-two-hop/code` is the frozen V13 package, copied unchanged. Its `execute.sh` contains paths of the original machine, so a new simulation run needs those paths edited and ns-3.46.1 installed. The raw packet counters (192 MB) are not included here.
+
+## Limits
+
+* Simulation only. Nothing here was measured on real routers.
+* Five designed scenes and ten paired runs per configuration cannot represent buildings in general.
+* Track and D100 differ in the size of the cut and in the recovery. The study cannot separate the two.
+* One scene, G11, missed a validation check. The check was relaxed before the evaluation, and the paper also reports results without G11.
+* No comparison was made with GCC, SCReAM, NADA or BBR.
+
+## Earlier stage: iperf3 on a home mesh
+
+The project started with a Python controller around iperf3 and two paired tests on a home mesh. The cause of each slowdown stayed hidden there, which led to the simulations above. iperf3 itself was not modified.
+
+* [Earlier five-page paper](https://github.com/0m-ar/wireless-networks-projects/blob/bdf49c62b450594de06a31827916adeff6af0dd2/Omar%20Abdallah%20Mohammad%20Alsaeed.pdf) and [its sources](https://github.com/0m-ar/wireless-networks-projects/blob/bdf49c62b450594de06a31827916adeff6af0dd2/Omar-Alsaeed/sources/Overleaf.zip)
+* [Earlier 11-slide presentation](https://github.com/0m-ar/wireless-networks-projects/blob/bdf49c62b450594de06a31827916adeff6af0dd2/Presentation.pptx)
+* [Offline camera demonstration](https://github.com/0m-ar/wireless-networks-projects/blob/bdf49c62b450594de06a31827916adeff6af0dd2/Omar-Alsaeed/Two-Hop-Cameras.html), which replays stored results of a simplified model
+* [Reproduction archive](https://github.com/0m-ar/wireless-networks-projects/blob/bdf49c62b450594de06a31827916adeff6af0dd2/Adaptive-UDP-Rate-Control.zip). Start with the README.md inside it
