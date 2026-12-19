@@ -1,0 +1,1466 @@
+{
+  "scene": "G8",
+  "title": "Open office with concrete core and furniture",
+  "size_xyz_m": [
+    30,
+    18,
+    3.0
+  ],
+  "impaired_state_interpretation": "A 1 m x 4.5 m x 2 m metal shelving unit is rolled between the relay and destination; absent in the reference state.",
+  "nodes": {
+    "S": {
+      "role": "source",
+      "position_m": [
+        2.0,
+        9.0,
+        1.5
+      ]
+    },
+    "R": {
+      "role": "relay",
+      "position_m": [
+        11.0,
+        3.0,
+        1.5
+      ]
+    },
+    "D": {
+      "role": "destination",
+      "position_m": [
+        22.0,
+        9.0,
+        1.5
+      ]
+    },
+    "X": {
+      "role": "competing sender (visible position)",
+      "position_m": [
+        18.0,
+        3.5,
+        1.5
+      ]
+    },
+    "Y": {
+      "role": "competing receiver (visible position)",
+      "position_m": [
+        20.0,
+        2.5,
+        1.5
+      ]
+    },
+    "H": {
+      "role": "competing sender (hidden-terminal position)",
+      "position_m": [
+        26.5,
+        13.5,
+        1.5
+      ]
+    },
+    "Z": {
+      "role": "competing receiver (hidden-terminal position)",
+      "position_m": [
+        28.5,
+        15.0,
+        1.5
+      ]
+    }
+  },
+  "reference_objects": [
+    {
+      "name": "floor1",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          18.0,
+          0.0
+        ],
+        [
+          0.0,
+          18.0,
+          0.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.25
+    },
+    {
+      "name": "ceil2",
+      "points": [
+        [
+          0.0,
+          0.0,
+          3.0
+        ],
+        [
+          30.0,
+          0.0,
+          3.0
+        ],
+        [
+          30.0,
+          18.0,
+          3.0
+        ],
+        [
+          0.0,
+          18.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.25
+    },
+    {
+      "name": "ext3",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          0.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.25
+    },
+    {
+      "name": "ext4",
+      "points": [
+        [
+          0.0,
+          18.0,
+          0.0
+        ],
+        [
+          30.0,
+          18.0,
+          0.0
+        ],
+        [
+          30.0,
+          18.0,
+          3.0
+        ],
+        [
+          0.0,
+          18.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.25
+    },
+    {
+      "name": "ext5",
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          18.0,
+          0.0
+        ],
+        [
+          0.0,
+          18.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.25
+    },
+    {
+      "name": "ext6",
+      "points": [
+        [
+          30.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          18.0,
+          0.0
+        ],
+        [
+          30.0,
+          18.0,
+          3.0
+        ],
+        [
+          30.0,
+          0.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.25
+    },
+    {
+      "name": "core7",
+      "points": [
+        [
+          8.0,
+          7.0,
+          0.0
+        ],
+        [
+          14.0,
+          7.0,
+          0.0
+        ],
+        [
+          14.0,
+          11.0,
+          0.0
+        ],
+        [
+          8.0,
+          11.0,
+          0.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "core8",
+      "points": [
+        [
+          8.0,
+          7.0,
+          3.0
+        ],
+        [
+          14.0,
+          7.0,
+          3.0
+        ],
+        [
+          14.0,
+          11.0,
+          3.0
+        ],
+        [
+          8.0,
+          11.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "core9",
+      "points": [
+        [
+          8.0,
+          7.0,
+          0.0
+        ],
+        [
+          14.0,
+          7.0,
+          0.0
+        ],
+        [
+          14.0,
+          7.0,
+          3.0
+        ],
+        [
+          8.0,
+          7.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "core10",
+      "points": [
+        [
+          8.0,
+          11.0,
+          0.0
+        ],
+        [
+          14.0,
+          11.0,
+          0.0
+        ],
+        [
+          14.0,
+          11.0,
+          3.0
+        ],
+        [
+          8.0,
+          11.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "core11",
+      "points": [
+        [
+          8.0,
+          7.0,
+          0.0
+        ],
+        [
+          8.0,
+          11.0,
+          0.0
+        ],
+        [
+          8.0,
+          11.0,
+          3.0
+        ],
+        [
+          8.0,
+          7.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "core12",
+      "points": [
+        [
+          14.0,
+          7.0,
+          0.0
+        ],
+        [
+          14.0,
+          11.0,
+          0.0
+        ],
+        [
+          14.0,
+          11.0,
+          3.0
+        ],
+        [
+          14.0,
+          7.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "meet13",
+      "points": [
+        [
+          16.0,
+          12.0,
+          0.0
+        ],
+        [
+          20.0,
+          12.0,
+          0.0
+        ],
+        [
+          20.0,
+          12.0,
+          3.0
+        ],
+        [
+          16.0,
+          12.0,
+          3.0
+        ]
+      ],
+      "material": "glass",
+      "thickness_m": 0.012
+    },
+    {
+      "name": "meet14",
+      "points": [
+        [
+          16.0,
+          16.0,
+          0.0
+        ],
+        [
+          20.0,
+          16.0,
+          0.0
+        ],
+        [
+          20.0,
+          16.0,
+          3.0
+        ],
+        [
+          16.0,
+          16.0,
+          3.0
+        ]
+      ],
+      "material": "glass",
+      "thickness_m": 0.012
+    },
+    {
+      "name": "meet15",
+      "points": [
+        [
+          16.0,
+          12.0,
+          0.0
+        ],
+        [
+          16.0,
+          16.0,
+          0.0
+        ],
+        [
+          16.0,
+          16.0,
+          3.0
+        ],
+        [
+          16.0,
+          12.0,
+          3.0
+        ]
+      ],
+      "material": "glass",
+      "thickness_m": 0.012
+    },
+    {
+      "name": "meet16",
+      "points": [
+        [
+          20.0,
+          12.0,
+          0.0
+        ],
+        [
+          20.0,
+          16.0,
+          0.0
+        ],
+        [
+          20.0,
+          16.0,
+          3.0
+        ],
+        [
+          20.0,
+          12.0,
+          3.0
+        ]
+      ],
+      "material": "glass",
+      "thickness_m": 0.012
+    },
+    {
+      "name": "cubicle17",
+      "points": [
+        [
+          5.0,
+          4.0,
+          0.0
+        ],
+        [
+          5.0,
+          8.0,
+          0.0
+        ],
+        [
+          5.0,
+          8.0,
+          1.6
+        ],
+        [
+          5.0,
+          4.0,
+          1.6
+        ]
+      ],
+      "material": "plasterboard",
+      "thickness_m": 0.05
+    },
+    {
+      "name": "cubicle18",
+      "points": [
+        [
+          5.0,
+          8.0,
+          0.0
+        ],
+        [
+          5.0,
+          11.0,
+          0.0
+        ],
+        [
+          5.0,
+          11.0,
+          1.6
+        ],
+        [
+          5.0,
+          8.0,
+          1.6
+        ]
+      ],
+      "material": "plasterboard",
+      "thickness_m": 0.05
+    },
+    {
+      "name": "room19",
+      "points": [
+        [
+          24.0,
+          12.0,
+          0.0
+        ],
+        [
+          24.0,
+          12.5,
+          0.0
+        ],
+        [
+          24.0,
+          12.5,
+          3.0
+        ],
+        [
+          24.0,
+          12.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "room20",
+      "points": [
+        [
+          24.0,
+          12.5,
+          2.1
+        ],
+        [
+          24.0,
+          13.5,
+          2.1
+        ],
+        [
+          24.0,
+          13.5,
+          3.0
+        ],
+        [
+          24.0,
+          12.5,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "room21",
+      "points": [
+        [
+          24.0,
+          13.5,
+          0.0
+        ],
+        [
+          24.0,
+          18.0,
+          0.0
+        ],
+        [
+          24.0,
+          18.0,
+          3.0
+        ],
+        [
+          24.0,
+          13.5,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "room22",
+      "points": [
+        [
+          24.0,
+          12.0,
+          0.0
+        ],
+        [
+          30.0,
+          12.0,
+          0.0
+        ],
+        [
+          30.0,
+          12.0,
+          3.0
+        ],
+        [
+          24.0,
+          12.0,
+          3.0
+        ]
+      ],
+      "material": "concrete",
+      "thickness_m": 0.2
+    },
+    {
+      "name": "desk23",
+      "points": [
+        [
+          25.0,
+          2.0,
+          0.0
+        ],
+        [
+          29.0,
+          2.0,
+          0.0
+        ],
+        [
+          29.0,
+          3.0,
+          0.0
+        ],
+        [
+          25.0,
+          3.0,
+          0.0
+        ]
+      ],
+      "material": "wood",
+      "thickness_m": 0.04
+    },
+    {
+      "name": "desk24",
+      "points": [
+        [
+          25.0,
+          2.0,
+          1.0
+        ],
+        [
+          29.0,
+          2.0,
+          1.0
+        ],
+        [
+          29.0,
+          3.0,
+          1.0
+        ],
+        [
+          25.0,
+          3.0,
+          1.0
+        ]
+      ],
+      "material": "wood",
+      "thickness_m": 0.04
+    },
+    {
+      "name": "desk25",
+      "points": [
+        [
+          25.0,
+          2.0,
+          0.0
+        ],
+        [
+          29.0,
+          2.0,
+          0.0
+        ],
+        [
+          29.0,
+          2.0,
+          1.0
+        ],
+        [
+          25.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "material": "wood",
+      "thickness_m": 0.04
+    },
+    {
+      "name": "desk26",
+      "points": [
+        [
+          25.0,
+          3.0,
+          0.0
+        ],
+        [
+          29.0,
+          3.0,
+          0.0
+        ],
+        [
+          29.0,
+          3.0,
+          1.0
+        ],
+        [
+          25.0,
+          3.0,
+          1.0
+        ]
+      ],
+      "material": "wood",
+      "thickness_m": 0.04
+    },
+    {
+      "name": "desk27",
+      "points": [
+        [
+          25.0,
+          2.0,
+          0.0
+        ],
+        [
+          25.0,
+          3.0,
+          0.0
+        ],
+        [
+          25.0,
+          3.0,
+          1.0
+        ],
+        [
+          25.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "material": "wood",
+      "thickness_m": 0.04
+    },
+    {
+      "name": "desk28",
+      "points": [
+        [
+          29.0,
+          2.0,
+          0.0
+        ],
+        [
+          29.0,
+          3.0,
+          0.0
+        ],
+        [
+          29.0,
+          3.0,
+          1.0
+        ],
+        [
+          29.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "material": "wood",
+      "thickness_m": 0.04
+    }
+  ],
+  "impaired_added_objects": [
+    {
+      "name": "shelf1",
+      "points": [
+        [
+          15.5,
+          4.0,
+          0.0
+        ],
+        [
+          16.5,
+          4.0,
+          0.0
+        ],
+        [
+          16.5,
+          8.5,
+          0.0
+        ],
+        [
+          15.5,
+          8.5,
+          0.0
+        ]
+      ],
+      "material": "metal",
+      "thickness_m": 0.02
+    },
+    {
+      "name": "shelf2",
+      "points": [
+        [
+          15.5,
+          4.0,
+          2.0
+        ],
+        [
+          16.5,
+          4.0,
+          2.0
+        ],
+        [
+          16.5,
+          8.5,
+          2.0
+        ],
+        [
+          15.5,
+          8.5,
+          2.0
+        ]
+      ],
+      "material": "metal",
+      "thickness_m": 0.02
+    },
+    {
+      "name": "shelf3",
+      "points": [
+        [
+          15.5,
+          4.0,
+          0.0
+        ],
+        [
+          16.5,
+          4.0,
+          0.0
+        ],
+        [
+          16.5,
+          4.0,
+          2.0
+        ],
+        [
+          15.5,
+          4.0,
+          2.0
+        ]
+      ],
+      "material": "metal",
+      "thickness_m": 0.02
+    },
+    {
+      "name": "shelf4",
+      "points": [
+        [
+          15.5,
+          8.5,
+          0.0
+        ],
+        [
+          16.5,
+          8.5,
+          0.0
+        ],
+        [
+          16.5,
+          8.5,
+          2.0
+        ],
+        [
+          15.5,
+          8.5,
+          2.0
+        ]
+      ],
+      "material": "metal",
+      "thickness_m": 0.02
+    },
+    {
+      "name": "shelf5",
+      "points": [
+        [
+          15.5,
+          4.0,
+          0.0
+        ],
+        [
+          15.5,
+          8.5,
+          0.0
+        ],
+        [
+          15.5,
+          8.5,
+          2.0
+        ],
+        [
+          15.5,
+          4.0,
+          2.0
+        ]
+      ],
+      "material": "metal",
+      "thickness_m": 0.02
+    },
+    {
+      "name": "shelf6",
+      "points": [
+        [
+          16.5,
+          4.0,
+          0.0
+        ],
+        [
+          16.5,
+          8.5,
+          0.0
+        ],
+        [
+          16.5,
+          8.5,
+          2.0
+        ],
+        [
+          16.5,
+          4.0,
+          2.0
+        ]
+      ],
+      "material": "metal",
+      "thickness_m": 0.02
+    }
+  ],
+  "losses": {
+    "reference": {
+      "SR": {
+        "loss_db": 68.7498,
+        "forward_db": 68.74033699511456,
+        "reverse_db": 68.75937736060142,
+        "asymmetry_db": 0.019040365486858946,
+        "paths_fwd": 175,
+        "paths_rev": 184,
+        "seed43_loss_db": 68.7498,
+        "seed_diff_db": 0.0
+      },
+      "SD": {
+        "loss_db": 78.1666,
+        "forward_db": 78.1478214055148,
+        "reverse_db": 78.18549898422293,
+        "asymmetry_db": 0.03767757870812716,
+        "paths_fwd": 128,
+        "paths_rev": 107,
+        "seed43_loss_db": 78.168,
+        "seed_diff_db": 0.0014000000000038426
+      },
+      "SX": {
+        "loss_db": 70.8091,
+        "forward_db": 70.79891177108793,
+        "reverse_db": 70.81922037770174,
+        "asymmetry_db": 0.020308606613809843,
+        "paths_fwd": 202,
+        "paths_rev": 188,
+        "seed43_loss_db": 70.7993,
+        "seed_diff_db": 0.009799999999998477
+      },
+      "SY": {
+        "loss_db": 71.2503,
+        "forward_db": 71.2518331268844,
+        "reverse_db": 71.24867094340642,
+        "asymmetry_db": 0.003162183477982694,
+        "paths_fwd": 210,
+        "paths_rev": 204,
+        "seed43_loss_db": 71.2503,
+        "seed_diff_db": 0.0
+      },
+      "SH": {
+        "loss_db": 91.7911,
+        "forward_db": 91.80561861738323,
+        "reverse_db": 91.77669859998906,
+        "asymmetry_db": 0.028920017394170827,
+        "paths_fwd": 115,
+        "paths_rev": 125,
+        "seed43_loss_db": 91.8108,
+        "seed_diff_db": 0.019700000000000273
+      },
+      "SZ": {
+        "loss_db": 93.7805,
+        "forward_db": 93.73472368324076,
+        "reverse_db": 93.82685258873522,
+        "asymmetry_db": 0.09212890549446229,
+        "paths_fwd": 103,
+        "paths_rev": 101,
+        "seed43_loss_db": 93.5753,
+        "seed_diff_db": 0.20520000000000493
+      },
+      "RD": {
+        "loss_db": 66.9078,
+        "forward_db": 66.89365667853147,
+        "reverse_db": 66.92189260914094,
+        "asymmetry_db": 0.02823593060946905,
+        "paths_fwd": 226,
+        "paths_rev": 216,
+        "seed43_loss_db": 66.9081,
+        "seed_diff_db": 0.00030000000000995897
+      },
+      "RX": {
+        "loss_db": 62.7661,
+        "forward_db": 62.76474072799302,
+        "reverse_db": 62.76742353522139,
+        "asymmetry_db": 0.0026828072283677784,
+        "paths_fwd": 256,
+        "paths_rev": 243,
+        "seed43_loss_db": 62.7711,
+        "seed_diff_db": 0.0049999999999954525
+      },
+      "RY": {
+        "loss_db": 64.2251,
+        "forward_db": 64.2214284090676,
+        "reverse_db": 64.22874170958647,
+        "asymmetry_db": 0.007313300518873689,
+        "paths_fwd": 265,
+        "paths_rev": 250,
+        "seed43_loss_db": 64.227,
+        "seed_diff_db": 0.00190000000000623
+      },
+      "RH": {
+        "loss_db": 91.1976,
+        "forward_db": 91.20988289847388,
+        "reverse_db": 91.18542653015452,
+        "asymmetry_db": 0.024456368319363264,
+        "paths_fwd": 131,
+        "paths_rev": 154,
+        "seed43_loss_db": 91.206,
+        "seed_diff_db": 0.008400000000008845
+      },
+      "RZ": {
+        "loss_db": 92.4385,
+        "forward_db": 92.31282432176968,
+        "reverse_db": 92.56801262776547,
+        "asymmetry_db": 0.25518830599578735,
+        "paths_fwd": 108,
+        "paths_rev": 124,
+        "seed43_loss_db": 92.4261,
+        "seed_diff_db": 0.012399999999999523
+      },
+      "DX": {
+        "loss_db": 62.8391,
+        "forward_db": 62.842793998546256,
+        "reverse_db": 62.8354288187859,
+        "asymmetry_db": 0.007365179760356,
+        "paths_fwd": 271,
+        "paths_rev": 272,
+        "seed43_loss_db": 62.8397,
+        "seed_diff_db": 0.0005999999999986017
+      },
+      "DY": {
+        "loss_db": 62.7507,
+        "forward_db": 62.75114171403034,
+        "reverse_db": 62.75027060424026,
+        "asymmetry_db": 0.000871109790082869,
+        "paths_fwd": 307,
+        "paths_rev": 303,
+        "seed43_loss_db": 62.7503,
+        "seed_diff_db": 0.00039999999999906777
+      },
+      "DH": {
+        "loss_db": 81.566,
+        "forward_db": 81.57061398538144,
+        "reverse_db": 81.56130284000062,
+        "asymmetry_db": 0.009311145380820562,
+        "paths_fwd": 178,
+        "paths_rev": 193,
+        "seed43_loss_db": 81.5666,
+        "seed_diff_db": 0.0005999999999914962
+      },
+      "DZ": {
+        "loss_db": 75.9478,
+        "forward_db": 75.94762996585858,
+        "reverse_db": 75.94792674352385,
+        "asymmetry_db": 0.0002967776652695875,
+        "paths_fwd": 124,
+        "paths_rev": 135,
+        "seed43_loss_db": 75.9469,
+        "seed_diff_db": 0.0009000000000014552
+      },
+      "XY": {
+        "loss_db": 53.3035,
+        "forward_db": 53.30364353132835,
+        "reverse_db": 53.30341322608312,
+        "asymmetry_db": 0.00023030524522482665,
+        "paths_fwd": 301,
+        "paths_rev": 298,
+        "seed43_loss_db": 53.3037,
+        "seed_diff_db": 0.00019999999999953388
+      },
+      "XH": {
+        "loss_db": 89.7404,
+        "forward_db": 89.77204040260652,
+        "reverse_db": 89.70906257377098,
+        "asymmetry_db": 0.06297782883554248,
+        "paths_fwd": 162,
+        "paths_rev": 177,
+        "seed43_loss_db": 89.7419,
+        "seed_diff_db": 0.0015000000000071623
+      },
+      "XZ": {
+        "loss_db": 78.9104,
+        "forward_db": 78.91267582172708,
+        "reverse_db": 78.90803509791758,
+        "asymmetry_db": 0.004640723809501424,
+        "paths_fwd": 151,
+        "paths_rev": 172,
+        "seed43_loss_db": 78.9104,
+        "seed_diff_db": 0.0
+      },
+      "YH": {
+        "loss_db": 86.4083,
+        "forward_db": 86.42224979519538,
+        "reverse_db": 86.39429646209601,
+        "asymmetry_db": 0.027953333099375755,
+        "paths_fwd": 177,
+        "paths_rev": 184,
+        "seed43_loss_db": 86.4079,
+        "seed_diff_db": 0.00039999999999906777
+      },
+      "YZ": {
+        "loss_db": 90.6642,
+        "forward_db": 90.66582960915683,
+        "reverse_db": 90.6626579766747,
+        "asymmetry_db": 0.003171632482136033,
+        "paths_fwd": 167,
+        "paths_rev": 184,
+        "seed43_loss_db": 90.6614,
+        "seed_diff_db": 0.0027999999999934744
+      },
+      "HZ": {
+        "loss_db": 53.7972,
+        "forward_db": 53.81436226554512,
+        "reverse_db": 53.78013010574644,
+        "asymmetry_db": 0.03423215979868388,
+        "paths_fwd": 340,
+        "paths_rev": 343,
+        "seed43_loss_db": 53.7972,
+        "seed_diff_db": 0.0
+      }
+    },
+    "impaired": {
+      "SR": {
+        "loss_db": 68.5096,
+        "forward_db": 68.40891894363453,
+        "reverse_db": 68.61267888961956,
+        "asymmetry_db": 0.203759945985027,
+        "paths_fwd": 157,
+        "paths_rev": 159,
+        "seed43_loss_db": 68.0256,
+        "seed_diff_db": 0.48400000000000887
+      },
+      "SD": {
+        "loss_db": 79.8105,
+        "forward_db": 79.78057233268163,
+        "reverse_db": 79.84053928630637,
+        "asymmetry_db": 0.059966953624737585,
+        "paths_fwd": 110,
+        "paths_rev": 100,
+        "seed43_loss_db": 79.8115,
+        "seed_diff_db": 0.000999999999990564
+      },
+      "SX": {
+        "loss_db": 77.7,
+        "forward_db": 77.69375683961728,
+        "reverse_db": 77.70630569356429,
+        "asymmetry_db": 0.012548853947009775,
+        "paths_fwd": 141,
+        "paths_rev": 131,
+        "seed43_loss_db": 77.6989,
+        "seed_diff_db": 0.0011000000000080945
+      },
+      "SY": {
+        "loss_db": 74.3735,
+        "forward_db": 74.37575548292378,
+        "reverse_db": 74.37119727560517,
+        "asymmetry_db": 0.004558207318609675,
+        "paths_fwd": 160,
+        "paths_rev": 157,
+        "seed43_loss_db": 74.3753,
+        "seed_diff_db": 0.0017999999999886995
+      },
+      "SH": {
+        "loss_db": 93.7736,
+        "forward_db": 93.56253623179249,
+        "reverse_db": 93.99543895146334,
+        "asymmetry_db": 0.4329027196708495,
+        "paths_fwd": 82,
+        "paths_rev": 89,
+        "seed43_loss_db": 93.7572,
+        "seed_diff_db": 0.01640000000000441
+      },
+      "SZ": {
+        "loss_db": 97.3198,
+        "forward_db": 96.71599161788211,
+        "reverse_db": 98.02131869974201,
+        "asymmetry_db": 1.3053270818599003,
+        "paths_fwd": 67,
+        "paths_rev": 64,
+        "seed43_loss_db": 97.3777,
+        "seed_diff_db": 0.057900000000003615
+      },
+      "RD": {
+        "loss_db": 73.1349,
+        "forward_db": 73.14029757873186,
+        "reverse_db": 73.12946575558423,
+        "asymmetry_db": 0.010831823147626096,
+        "paths_fwd": 140,
+        "paths_rev": 137,
+        "seed43_loss_db": 73.1362,
+        "seed_diff_db": 0.001300000000000523
+      },
+      "RX": {
+        "loss_db": 60.2593,
+        "forward_db": 60.25968261435647,
+        "reverse_db": 60.25882255517482,
+        "asymmetry_db": 0.0008600591816545489,
+        "paths_fwd": 229,
+        "paths_rev": 224,
+        "seed43_loss_db": 60.2621,
+        "seed_diff_db": 0.0027999999999934744
+      },
+      "RY": {
+        "loss_db": 64.2529,
+        "forward_db": 64.25103763987327,
+        "reverse_db": 64.25474998682611,
+        "asymmetry_db": 0.0037123469528381747,
+        "paths_fwd": 205,
+        "paths_rev": 202,
+        "seed43_loss_db": 64.2525,
+        "seed_diff_db": 0.00039999999999906777
+      },
+      "RH": {
+        "loss_db": 95.8955,
+        "forward_db": 95.35667484124916,
+        "reverse_db": 96.51080960529544,
+        "asymmetry_db": 1.154134764046276,
+        "paths_fwd": 87,
+        "paths_rev": 100,
+        "seed43_loss_db": 95.8654,
+        "seed_diff_db": 0.030100000000004457
+      },
+      "RZ": {
+        "loss_db": 93.7379,
+        "forward_db": 93.42609465636706,
+        "reverse_db": 94.07385219724762,
+        "asymmetry_db": 0.647757540880562,
+        "paths_fwd": 70,
+        "paths_rev": 78,
+        "seed43_loss_db": 93.7488,
+        "seed_diff_db": 0.010900000000006571
+      },
+      "DX": {
+        "loss_db": 60.9656,
+        "forward_db": 60.96586238058249,
+        "reverse_db": 60.96543039696591,
+        "asymmetry_db": 0.0004319836165862512,
+        "paths_fwd": 256,
+        "paths_rev": 259,
+        "seed43_loss_db": 60.9663,
+        "seed_diff_db": 0.0006999999999948159
+      },
+      "DY": {
+        "loss_db": 61.4346,
+        "forward_db": 61.43493751706699,
+        "reverse_db": 61.434326085742924,
+        "asymmetry_db": 0.0006114313240672686,
+        "paths_fwd": 261,
+        "paths_rev": 260,
+        "seed43_loss_db": 61.4344,
+        "seed_diff_db": 0.0002000000000066393
+      },
+      "DH": {
+        "loss_db": 81.5621,
+        "forward_db": 81.56763256732452,
+        "reverse_db": 81.55650280351958,
+        "asymmetry_db": 0.011129763804945014,
+        "paths_fwd": 176,
+        "paths_rev": 192,
+        "seed43_loss_db": 81.5617,
+        "seed_diff_db": 0.00039999999999906777
+      },
+      "DZ": {
+        "loss_db": 75.9391,
+        "forward_db": 75.9388066114521,
+        "reverse_db": 75.9392996424632,
+        "asymmetry_db": 0.0004930310111035396,
+        "paths_fwd": 126,
+        "paths_rev": 137,
+        "seed43_loss_db": 75.9382,
+        "seed_diff_db": 0.0009000000000014552
+      },
+      "XY": {
+        "loss_db": 53.2956,
+        "forward_db": 53.295417168332065,
+        "reverse_db": 53.29584404071834,
+        "asymmetry_db": 0.0004268723862779211,
+        "paths_fwd": 314,
+        "paths_rev": 314,
+        "seed43_loss_db": 53.2956,
+        "seed_diff_db": 0.0
+      },
+      "XH": {
+        "loss_db": 84.0014,
+        "forward_db": 84.00930353581546,
+        "reverse_db": 83.99341519083072,
+        "asymmetry_db": 0.015888344984745117,
+        "paths_fwd": 188,
+        "paths_rev": 198,
+        "seed43_loss_db": 84.0036,
+        "seed_diff_db": 0.002200000000001978
+      },
+      "XZ": {
+        "loss_db": 77.9302,
+        "forward_db": 77.94685570114399,
+        "reverse_db": 77.91361919838779,
+        "asymmetry_db": 0.03323650275619627,
+        "paths_fwd": 171,
+        "paths_rev": 187,
+        "seed43_loss_db": 77.9325,
+        "seed_diff_db": 0.002300000000005298
+      },
+      "YH": {
+        "loss_db": 83.2165,
+        "forward_db": 83.23120918351728,
+        "reverse_db": 83.20185701445389,
+        "asymmetry_db": 0.02935216906338667,
+        "paths_fwd": 181,
+        "paths_rev": 184,
+        "seed43_loss_db": 83.4883,
+        "seed_diff_db": 0.27179999999999893
+      },
+      "YZ": {
+        "loss_db": 84.5325,
+        "forward_db": 84.54210923920519,
+        "reverse_db": 84.52289679432873,
+        "asymmetry_db": 0.01921244487645879,
+        "paths_fwd": 179,
+        "paths_rev": 190,
+        "seed43_loss_db": 84.5321,
+        "seed_diff_db": 0.00039999999999906777
+      },
+      "HZ": {
+        "loss_db": 53.7973,
+        "forward_db": 53.814593279670426,
+        "reverse_db": 53.78013010574644,
+        "asymmetry_db": 0.03446317392398868,
+        "paths_fwd": 338,
+        "paths_rev": 346,
+        "seed43_loss_db": 53.7973,
+        "seed_diff_db": 0.0
+      }
+    }
+  },
+  "ns3_visible": {
+    "lossSR": 68.7498,
+    "lossRD": 66.9078,
+    "lossSD": 78.1666,
+    "lossSX": 70.8091,
+    "lossSY": 71.2503,
+    "lossRX": 62.7661,
+    "lossRY": 64.2251,
+    "lossDX": 62.8391,
+    "lossDY": 62.7507,
+    "lossXY": 53.3035,
+    "wallLoss": 73.1349,
+    "accessDist": 10.817,
+    "backhaulDist": 12.53
+  },
+  "ns3_hidden_overrides": {
+    "lossSX": 91.7911,
+    "lossSY": 93.7805,
+    "lossRX": 91.1976,
+    "lossRY": 92.4385,
+    "lossDX": 81.566,
+    "lossDY": 75.9478,
+    "lossXY": 53.7972
+  },
+  "physical_attenuation_db": 6.2271,
+  "max_other_pair_change_db": {
+    "SD": 1.644,
+    "SX": 6.891,
+    "SY": 3.123,
+    "SH": 1.983,
+    "SZ": 3.539,
+    "RX": -2.507,
+    "RH": 4.698,
+    "RZ": 1.299,
+    "DX": -1.873,
+    "DY": -1.316,
+    "XH": -5.739,
+    "XZ": -0.98,
+    "YH": -3.192,
+    "YZ": -6.132
+  },
+  "max_seed_diff_db": 0.48400000000000887,
+  "max_asymmetry_db": 1.3053270818599003,
+  "assumptions": [
+    "Competing sender/receiver positions and traffic loads are assumed, fixed before ray tracing.",
+    "Only the relay-destination link changes at the event in ns-3; the blocker also changes other pairs (listed above) but those stay at reference values.",
+    "Pair loss is the incoherent sum of path powers (flat over 40 MHz); no small-scale fading.",
+    "No-path pairs are reported as 140 dB."
+  ],
+  "source_sha256": "95aa5a03757e2c72bf08b7d190d162f822d883af44fcef4a124ae00d0781ac8b"
+}

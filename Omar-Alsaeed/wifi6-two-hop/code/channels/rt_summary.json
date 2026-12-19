@@ -1,0 +1,69 @@
+{
+  "sionna_rt": "2.2.1",
+  "mitsuba_variant": "cuda_ad_mono_polarized",
+  "frequency_hz": 5190000000.0,
+  "free_space_check": {
+    "ray": 60.7305303174784,
+    "formula": 60.73053046557291
+  },
+  "solver": {
+    "max_depth": 6,
+    "samples_per_src": 1000000,
+    "max_num_paths_per_src": 1000000,
+    "los": true,
+    "specular_reflection": true,
+    "diffuse_reflection": false,
+    "refraction": true,
+    "diffraction": false,
+    "edge_diffraction": false,
+    "synthetic_array": true
+  },
+  "cap_db": 140.0,
+  "scenes": [
+    {
+      "scene": "G7",
+      "ref_RD": 61.2348,
+      "imp_RD": 78.0261,
+      "ref_SR": 66.6646,
+      "ref_SD": 77.2308,
+      "seed_diff": 0.009599999999998943,
+      "asym": 0.4255157258195652
+    },
+    {
+      "scene": "G8",
+      "ref_RD": 66.9078,
+      "imp_RD": 73.1349,
+      "ref_SR": 68.7498,
+      "ref_SD": 78.1666,
+      "seed_diff": 0.48400000000000887,
+      "asym": 1.3053270818599003
+    },
+    {
+      "scene": "G9",
+      "ref_RD": 70.4017,
+      "imp_RD": 90.4509,
+      "ref_SR": 69.9461,
+      "ref_SD": 77.2298,
+      "seed_diff": 0.6676999999999964,
+      "asym": 0.4670166066498638
+    },
+    {
+      "scene": "G10",
+      "ref_RD": 59.1543,
+      "imp_RD": 93.7934,
+      "ref_SR": 62.0604,
+      "ref_SD": 74.6485,
+      "seed_diff": 0.035899999999998045,
+      "asym": 1.0333812816731722
+    },
+    {
+      "scene": "G11",
+      "ref_RD": 50.7433,
+      "imp_RD": 54.459,
+      "ref_SR": 51.2485,
+      "ref_SD": 52.9578,
+      "seed_diff": 0.0367999999999995,
+      "asym": 0.33466210371339145
+    }
+  ]
+}

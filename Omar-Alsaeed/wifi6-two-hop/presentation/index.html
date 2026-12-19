@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; font-src data:; connect-src 'none'">
+<title>Timely UDP Delivery and Recovery in Simulated Two-Hop Wi-Fi 6 Networks</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles/fonts.css">
+<link rel="stylesheet" href="styles/deck.css">
+</head>
+<body>
+<div id="stage"><div id="prog"><div></div></div><div id="clock"></div><div id="tip"></div></div>
+<div id="bar" role="toolbar" aria-label="Presentation controls">
+<button id="b-prev">Back</button><button id="b-next">Next</button><span class="sep"></span>
+<button id="b-restart">Replay</button><button id="b-skip">Skip</button><button id="b-pause">Pause</button><span class="sep"></span>
+<button id="b-over">Slides</button><button id="b-menu">Backups</button><button id="b-pres" class="opt">Presenter</button><button id="b-motion" class="opt">Less motion</button><button id="b-low" class="opt">Light graphics</button><button id="b-full">Full screen</button><button id="b-help" class="opt">Keys</button>
+</div>
+<div id="notes"></div><div id="toast" role="status"></div><div id="menu"></div>
+<div id="help"><table><tbody>
+<tr><td>Right, Space, Page Down</td><td>Next step or slide</td><td>Left, Page Up</td><td>Back</td></tr>
+<tr><td>R</td><td>Replay this step</td><td>X</td><td>Skip the animation</td></tr>
+<tr><td>P</td><td>Pause or resume</td><td>Z</td><td>Reset this slide</td></tr>
+<tr><td>number, Enter</td><td>Jump to a slide</td><td>U</td><td>Undo the last jump</td></tr>
+<tr><td>K, then a letter</td><td>Open a backup slide</td><td>Esc</td><td>Return from a backup</td></tr>
+<tr><td>A</td><td>Switch route</td><td>O</td><td>All slides</td></tr>
+<tr><td>S</td><td>Presenter window</td><td></td><td></td></tr>
+<tr><td>F</td><td>Full screen</td><td>B</td><td>Black screen</td></tr>
+<tr><td>M</td><td>Less motion</td><td>L</td><td>Light graphics</td></tr>
+<tr><td>T</td><td>Timer on this screen</td><td>Home, End</td><td>First or last slide</td></tr>
+</tbody></table></div>
+<div id="black"></div>
+<div id="start"></div>
+<script src="data/study.js"></script>
+<script src="data/scenes.js"></script>
+<script src="assets/lib/three.bundle.js"></script>
+<script src="scripts/core.js"></script>
+<script src="scripts/network.js"></script>
+<script src="scripts/scene3d.js"></script>
+<script src="scripts/slides-1.js"></script>
+<script src="scripts/slides-2.js"></script>
+<script src="scripts/slides-3.js"></script>
+<script src="scripts/slides-backup.js"></script>
+<script>Deck.start()</script>
+</body>
+</html>
